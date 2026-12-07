@@ -59,10 +59,15 @@ window.SD = {
             </div>
           </div>
 
-          <div class="nav-group-label">Property App</div>
+          <div class="nav-group-label">Demo Applications</div>
           <nav class="sidebar-nav">
-            <a href="/" class="${activeRoute === "/" || activeRoute === "/deeds" ? "active" : ""}">${ICONS.home} Home &amp; Deeds</a>
-            <a href="/app-demo" class="${activeRoute === "/app-demo" ? "active" : ""}">${ICONS.vaults} Live Session App</a>
+            <a href="/bank-demo" class="${activeRoute === "/bank-demo" ? "active" : ""}">${ICONS.home} Private Bank &amp; Deeds UI</a>
+            <a href="/app-demo" class="${activeRoute === "/app-demo" ? "active" : ""}">${ICONS.vaults} Pay &amp; Chat Session App</a>
+          </nav>
+
+          <div class="nav-group-label">Protocol Views</div>
+          <nav class="sidebar-nav">
+            <a href="/" class="${activeRoute === "/" || activeRoute === "/deeds" ? "active" : ""}">${ICONS.home} Raw Deeds Console</a>
             <a href="/ledger" class="${activeRoute === "/ledger" ? "active" : ""}">${ICONS.ledger} Property Ledger <span id="sideLedgerPill" class="nav-pill">0</span></a>
           </nav>
 

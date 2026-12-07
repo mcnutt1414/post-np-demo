@@ -27,6 +27,7 @@ const PAGE_ROUTES = {
   "/deeds": "home.html",
   "/home": "home.html",
   "/app-demo": "app-demo.html",
+  "/bank-demo": "bank-demo.html",
   "/agent": "agent.html",
   "/quantum-lab": "quantum-lab.html",
   "/custodians": "custodians.html",
