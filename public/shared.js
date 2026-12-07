@@ -1,15 +1,15 @@
 // Modern React-style App Shell (Fixed Left Sidebar + Sticky Topbar) shared across all 6 pages.
 
 const PAGE_META = {
-  "/": { title: "Home & Deeds", sub: "Standalone P=NP-resistant property ownership & atomic sales" },
-  "/deeds": { title: "Home & Deeds", sub: "Standalone P=NP-resistant property ownership & atomic sales" },
-  "/app-demo": { title: "Interactive Session App Demo", sub: "Login with 1 Master ID-OTP → run everyday actions → auto-refresh code batches" },
-  "/agent": { title: "Security Agent (Optional Sidecar)", sub: "Detached zero-custody watchtower & plain-English Granny UX" },
-  "/quantum-lab": { title: "Quantum Key Lab", sub: "50/50 photon splitter QRNG, 100-OTP key card & Shamir curve" },
-  "/custodians": { title: "5-Vault Custodians", sub: "QKD/OTP inter-node mesh & live cryptographic attack tests" },
-  "/global-network": { title: "1,000-Node Global Network", sub: "Decentralized world map, nation-state seizures & OS zero-day tests" },
-  "/ledger": { title: "Property Ledger", sub: "Immutable audit trail with expandable IT-BFT proofs" },
-  "/brief": { title: "Cryptographer Brief", sub: "First-principles architecture, math table & hackathon roadmap" },
+  "/": { title: "Meridian Private Bank", sub: "Consumer deeds & major purchases powered by Post-NP" },
+  "/bank-demo": { title: "Meridian Private Bank", sub: "Consumer deeds & major purchases powered by Post-NP" },
+  "/app-demo": { title: "Pay & Chat App", sub: "1 ID-OTP login → everyday actions → auto-refreshing codes" },
+  "/agent": { title: "Security Agent", sub: "Detached zero-custody watchtower & Granny Guardian" },
+  "/quantum-lab": { title: "Quantum Key Lab", sub: "50/50 photon splitter QRNG, 100-OTP codebook & Shamir" },
+  "/custodians": { title: "5-Vault Custodians", sub: "Sealed-OTP inter-node mesh & live attack tests" },
+  "/global-network": { title: "1,000-Node Global Net", sub: "Decentralized world map, seizures & OS zero-day tests" },
+  "/ledger": { title: "Audit Ledger", sub: "Immutable deeds, sessions & security proof log" },
+  "/brief": { title: "Cryptographer Brief", sub: "First-principles architecture, math & research roadmap" },
 };
 
 const ICONS = {
@@ -61,14 +61,8 @@ window.SD = {
 
           <div class="nav-group-label">Demo Applications</div>
           <nav class="sidebar-nav">
-            <a href="/bank-demo" class="${activeRoute === "/bank-demo" ? "active" : ""}">${ICONS.home} Private Bank &amp; Deeds UI</a>
-            <a href="/app-demo" class="${activeRoute === "/app-demo" ? "active" : ""}">${ICONS.vaults} Pay &amp; Chat Session App</a>
-          </nav>
-
-          <div class="nav-group-label">Protocol Views</div>
-          <nav class="sidebar-nav">
-            <a href="/" class="${activeRoute === "/" || activeRoute === "/deeds" ? "active" : ""}">${ICONS.home} Raw Deeds Console</a>
-            <a href="/ledger" class="${activeRoute === "/ledger" ? "active" : ""}">${ICONS.ledger} Property Ledger <span id="sideLedgerPill" class="nav-pill">0</span></a>
+            <a href="/" class="${activeRoute === "/" || activeRoute === "/bank-demo" ? "active" : ""}">${ICONS.home} Private Bank &amp; Deeds</a>
+            <a href="/app-demo" class="${activeRoute === "/app-demo" ? "active" : ""}">${ICONS.vaults} Pay &amp; Chat App</a>
           </nav>
 
           <div class="nav-group-label">Crypto &amp; Network Labs</div>
@@ -76,6 +70,7 @@ window.SD = {
             <a href="/quantum-lab" class="${activeRoute === "/quantum-lab" ? "active" : ""}">${ICONS.lab} Quantum Key Lab</a>
             <a href="/custodians" class="${activeRoute === "/custodians" ? "active" : ""}">${ICONS.vaults} 5-Vault Custodians</a>
             <a href="/global-network" class="${activeRoute === "/global-network" ? "active" : ""}">${ICONS.globe} 1,000-Node Global Net</a>
+            <a href="/ledger" class="${activeRoute === "/ledger" ? "active" : ""}">${ICONS.ledger} Audit Ledger <span id="sideLedgerPill" class="nav-pill">0</span></a>
           </nav>
 
           <div class="nav-group-label">Optional Add-On</div>
@@ -83,7 +78,7 @@ window.SD = {
             <a href="/agent" class="${activeRoute === "/agent" ? "active" : ""}">${ICONS.agent} Security Agent <span id="sideAgentPill" class="nav-pill">OFF</span></a>
           </nav>
 
-          <div class="nav-group-label">Hackathon Docs</div>
+          <div class="nav-group-label">Research Docs</div>
           <nav class="sidebar-nav">
             <a href="/brief" class="${activeRoute === "/brief" ? "active" : ""}">${ICONS.brief} Cryptographer Brief</a>
           </nav>
@@ -214,7 +209,7 @@ window.SD = {
     s.src = "/walkthrough-modal.js";
     s.onload = () => {
       // Auto-open popup once per session on the home page
-      if ((activeRoute === "/" || activeRoute === "/deeds") && !sessionStorage.getItem("sd_wt_seen")) {
+      if ((activeRoute === "/" || activeRoute === "/bank-demo") && !sessionStorage.getItem("sd_wt_seen")) {
         sessionStorage.setItem("sd_wt_seen", "1");
         if (window.openWalkthroughPopup) window.openWalkthroughPopup(0);
       }

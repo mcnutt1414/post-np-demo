@@ -23,11 +23,11 @@ let agent = new PersonalSecurityAgent(registry, { enabled: false, guardedUserId:
 let globalSim = new GlobalNetworkSimulator();
 
 const PAGE_ROUTES = {
-  "/": "home.html",
-  "/deeds": "home.html",
-  "/home": "home.html",
-  "/app-demo": "app-demo.html",
+  "/": "bank-demo.html",
+  "/deeds": "bank-demo.html",
+  "/home": "bank-demo.html",
   "/bank-demo": "bank-demo.html",
+  "/app-demo": "app-demo.html",
   "/agent": "agent.html",
   "/quantum-lab": "quantum-lab.html",
   "/custodians": "custodians.html",

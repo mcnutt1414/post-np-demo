@@ -26,7 +26,7 @@
     {
       kicker: "Building Block · 1 of 6",
       title: "Quantum Coin Flip (QRNG) — Bigger Than Every Grain of Sand on Earth",
-      body: "A QRNG shoots light at a half-mirror (`0` bounce, `1` pass-through) 256 times to build one key—creating 2²⁵⁶ (~10⁷⁷) possibilities, almost as many as atoms in the entire universe! Even if all 8 billion people on Earth rolled a billion keys every second for 14 billion years, two people would never roll the same key—and every key is scoped to your account anyway.",
+      body: "A QRNG shoots light at a half-mirror (0 bounce, 1 pass-through) 256 times to build one key—creating 2²⁵⁶ (~10⁷⁷) possibilities, almost as many as atoms in the entire universe! Even if all 8 billion people on Earth rolled a billion keys every second for 14 billion years, two people would never roll the same key—and every key is scoped to your account anyway.",
     },
     {
       kicker: "Building Block · 2 of 6",
@@ -66,7 +66,7 @@
     {
       kicker: "How It Works",
       title: "Safe even on a hostile Wi-Fi router",
-      body: "Even a honeypot coffee-shop router with a P = NP supercomputer can't decrypt `1111`, can't flip a bit without shattering the wax seal, and can't replay a burned ticket.",
+      body: "Even a honeypot coffee-shop router with a P = NP supercomputer can't decrypt '1111', can't flip a bit without shattering the wax seal, and can't replay a burned ticket.",
     },
     {
       kicker: "How It Works",
@@ -101,7 +101,7 @@
     {
       kicker: "In Practice",
       title: "What if your OTP card is stolen?",
-      body: "The chip's PIN self-wipes after 5 tries, phone tickets cap daily retail spending at $200, and burning 1 of 5 Emergency Kill-Switch OTPs bricks the stolen card across all vaults in 200ms.",
+      body: "The chip's PIN self-wipes after 5 tries, denominated phone tickets ($10 each, max $200/day) cap retail loss, and burning 1 of 5 Emergency Kill-Switch OTPs bricks the stolen card across all vaults in 200ms.",
     },
     {
       kicker: "Optional Add-On",
@@ -115,7 +115,7 @@
   backdrop.id = "wtBackdrop";
   backdrop.className = "wt-backdrop";
   backdrop.innerHTML = `
-    <div class="wt-modal" role="dialog" aria-modal="true" aria-label="Sovereign Deed Slideshow">
+    <div class="wt-modal" role="dialog" aria-modal="true" aria-label="Post-NP Informatic Security Slideshow">
       <div class="wt-top-row">
         <span id="wtKicker" class="wt-kicker"></span>
         <button class="btn-ghost" id="wtCloseBtn" style="padding:4px 10px; font-size:18px; border:none;">✕</button>
@@ -452,8 +452,8 @@
     ctx.fillStyle = "#eef2ff"; ctx.font = "10.5px ui-monospace, monospace"; ctx.fillText("1 Dot: (4, 13)", px, py - 14);
 
     ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 4]);
-    ctx.beginPath(); ctx.moveTo(fakeX, 82); ctx.lineTo(fakeX, H - 72); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = "#ef4444"; ctx.font = "bold 10.5px ui-monospace, monospace"; ctx.fillText("Bully's Fake Msg", fakeX - 10, 96);
+    ctx.beginPath(); ctx.moveTo(fakeX, 92); ctx.lineTo(fakeX, H - 72); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#ef4444"; ctx.font = "bold 10px ui-monospace, monospace"; ctx.fillText("Bully's Fake Msg", fakeX, 82);
     ctx.fillStyle = "#fca5a5"; ctx.font = "11px sans-serif";
     ctx.fillText("Any line fits 1 dot → bully can only blind-guess!", rx, H - 44);
   }
@@ -704,7 +704,7 @@
     const nodes = [
       { x: xs[0], title: "You (iPhone)", sub: "Burns Ticket #412", col: "#22c55e" },
       { x: xs[1], title: "Coffee Shop", sub: "No Card # Seen!", col: "#5b8cff" },
-      { x: xs[2], title: "Visa Vaults", sub: "$200 OTP Drive Pipe", col: "#22d3ee" },
+      { x: xs[2], title: "Visa Vaults", sub: "$200 OTP Drive", col: "#22d3ee" },
       { x: xs[3], title: "Your Bank Vault", sub: "200ns MAC → OK ✓", col: "#a78bfa" },
     ];
 

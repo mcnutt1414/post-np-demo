@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Property Ledger — Sovereign Deed</title>
+  <title>Audit Ledger — Post-NP Informatic Security</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -12,14 +12,15 @@
 
     <div class="card">
       <h2>
-        <span>Immutable Property Transfer &amp; Cryptographic Audit Ledger</span>
+        <span>Immutable Protocol Audit Ledger</span>
         <span class="badge" id="ledgerCountBadge">0 entries</span>
       </h2>
       <div class="filter-pills">
         <button id="filter-ALL" class="active" onclick="setFilter('ALL')">All Events</button>
-        <button id="filter-TRANSFERS" onclick="setFilter('TRANSFERS')">Transfers &amp; Sales</button>
+        <button id="filter-TRANSFERS" onclick="setFilter('TRANSFERS')">Deeds &amp; Transfers</button>
+        <button id="filter-SESSIONS" onclick="setFilter('SESSIONS')">Sessions</button>
         <button id="filter-ATTACKS" onclick="setFilter('ATTACKS')">Blocked Attacks</button>
-        <button id="filter-KEYS" onclick="setFilter('KEYS')">Keys &amp; Shamir Refreshes</button>
+        <button id="filter-KEYS" onclick="setFilter('KEYS')">Keys &amp; Refreshes</button>
       </div>
       <div id="ledgerList"></div>
     </div>
@@ -31,7 +32,7 @@
 
     function setFilter(f) {
       filter = f;
-      ["ALL", "TRANSFERS", "ATTACKS", "KEYS"].forEach(k => {
+      ["ALL", "TRANSFERS", "SESSIONS", "ATTACKS", "KEYS"].forEach(k => {
         document.getElementById("filter-" + k).classList.toggle("active", k === f);
       });
       if (SD.state) window.renderPage(SD.state);
@@ -44,6 +45,7 @@
       const filtered = all.filter(e => {
         if (filter === "ALL") return true;
         if (filter === "TRANSFERS") return ["OWNERSHIP_TRANSFERRED", "TRANSFER_TIMELOCKED", "TRANSFER_FROZEN", "PROPERTY_REGISTERED"].includes(e.type);
+        if (filter === "SESSIONS") return ["SESSION_LOGIN", "SESSION_REFRESHED"].includes(e.type);
         if (filter === "ATTACKS") return ["ATTACK_BLOCKED", "TRANSFER_REJECTED"].includes(e.type);
         if (filter === "KEYS") return ["USER_PAIRED", "OTP_POOL_REFILLED", "SHAMIR_SHARES_REFRESHED"].includes(e.type);
         return true;

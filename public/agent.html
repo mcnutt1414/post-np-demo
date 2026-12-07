@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Security Agent (Optional Sidecar) — Sovereign Deed</title>
+  <title>Security Agent — Post-NP Informatic Security</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -89,6 +89,7 @@
       princ.textContent = agent.guardedUserName;
 
       if (agent.enabled) {
+        btn.style.display = "inline-block";
         btn.textContent = "Disconnect Security Agent";
         btn.className = "btn-danger";
         conn.textContent = "CONNECTED";
@@ -130,8 +131,7 @@
           </div>
         `;
       } else {
-        btn.textContent = "Connect Optional Security Agent";
-        btn.className = "btn-success";
+        btn.style.display = "none";
         conn.textContent = "DETACHED";
         conn.style.color = "var(--muted)";
 
@@ -139,9 +139,9 @@
           <div class="card" style="text-align:center; padding:32px 20px;">
             <div style="font-size:15px; font-weight:700; margin-bottom:6px;">Security Agent is Currently Detached</div>
             <p class="muted" style="max-width:520px; margin:0 auto 16px;">
-              Your Property Rights Registry is operating purely on its standalone P=NP-resistant protocol (per-node OTPs + 5-vault IT-BFT). Click below if you want to attach the optional Granny Guardian watchtower for plain-English monitoring and emergency time-lock protection.
+              Your Property Rights Registry is operating purely on its standalone Post-NP protocol (per-node OTPs + 5-vault IT-BFT). Click below to attach the optional zero-custody watchtower for ${agent.guardedUserName}.
             </p>
-            <button class="btn-success" onclick="toggleAgentConnection()">Connect Granny Guardian Sidecar</button>
+            <button class="btn-success" onclick="toggleAgentConnection()">Connect Security Agent Sidecar</button>
           </div>
         `;
       }
