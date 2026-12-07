@@ -1,0 +1,13 @@
+{
+  "name": "sovereign-deed-demo",
+  "version": "1.0.0",
+  "description": "Interactive multi-page web app & 19-slide animated Keynote walkthrough for Sovereign Deed (Home & Deeds, Quantum Key Lab, 5-Vault Custodians, 1,000-Node Global Map, Property Ledger, Optional Agent, Cryptographer Brief).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "sovereign-deed-core": "github:mcnutt1414/sovereign-deed-core",
+    "sovereign-deed-agent": "github:mcnutt1414/sovereign-deed-agent"
+  }
+}
