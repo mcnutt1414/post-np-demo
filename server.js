@@ -26,6 +26,7 @@ const PAGE_ROUTES = {
   "/": "home.html",
   "/deeds": "home.html",
   "/home": "home.html",
+  "/app-demo": "app-demo.html",
   "/agent": "agent.html",
   "/quantum-lab": "quantum-lab.html",
   "/custodians": "custodians.html",
@@ -175,7 +176,22 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (url.pathname === "/api/session/login") {
-        const result = registry.loginSession(body.userId || "granny", Number(body.batchSize || 25));
+        const result = registry.loginSession(body.userId || "granny", Number(body.batchSize || 10));
+        return sendJson(res, 200, { ...result, state: getFullState() });
+      }
+
+      if (url.pathname === "/api/session/action") {
+        const result = registry.performSessionAction(body.userId || "granny", body.actionLabel || "App Action");
+        return sendJson(res, 200, { ...result, state: getFullState() });
+      }
+
+      if (url.pathname === "/api/session/refresh") {
+        const result = registry.refreshSessionBatch(body.userId || "granny", Number(body.batchSize || 10));
+        return sendJson(res, 200, { ...result, state: getFullState() });
+      }
+
+      if (url.pathname === "/api/session/logout") {
+        const result = registry.logoutSession(body.userId || "granny");
         return sendJson(res, 200, { ...result, state: getFullState() });
       }
 

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Session App Demo — Post-NP Informatic Security</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .session-tray {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    @media (max-width: 680px) {
+      .session-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .code-chip {
+      border: 1px solid var(--success);
+      background: rgba(34, 197, 94, 0.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      transition: opacity 150ms ease, border-color 150ms ease;
+    }
+    .code-chip.burned {
+      border-color: var(--border);
+      background: #0b1224;
+      opacity: 0.48;
+      text-decoration: line-through;
+    }
+    .code-chip.reserve {
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) {
+      .action-grid { grid-template-columns: 1fr; }
+    }
+    .action-tile {
+      text-align: left;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .action-tile:hover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+    .login-card {
+      max-width: 520px;
+      margin: 28px auto;
+      text-align: center;
+      padding: 34px 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="app-shell"></div>
+    <div id="appMount"></div>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script>
+    let autoRefresh = true;
+
+    async function doLogin() {
+      const res = await SD.api("/api/session/login", { userId: SD.activeUserId, batchSize: 10 });
+      if (res.ok) {
+        SD.showToast(`Signed in! Burned Master ID-OTP #${res.session.idOtpBurned} → loaded 10 ephemeral session codes.`);
+      } else {
+        SD.showToast(res.error || "Login failed");
+      }
+    }
+
+    async function doAction(label) {
+      const res = await SD.api("/api/session/action", { userId: SD.activeUserId, actionLabel: label });
+      if (!res.ok) return SD.showToast(res.error);
+
+      SD.showToast(`${label} verified in ${res.receipt.verifyLatencyNs}ns (burned session code #${res.receipt.codeIndex})!`);
+
+      // Auto-Refresh when <= 2 codes left (just like an OAuth refresh token!)
+      if (autoRefresh && res.session.codesRemaining <= 2 && res.session.codesRemaining > 0) {
+        setTimeout(async () => {
+          const ref = await SD.api("/api/session/refresh", { userId: SD.activeUserId, batchSize: 10 });
+          if (ref.ok) {
+            SD.showToast(`Auto-Refresher triggered! Burned 1 session code → loaded Batch #${ref.session.refreshCount + 1} (+10 fresh codes).`);
+          }
+        }, 450);
+      }
+    }
+
+    async function doManualRefresh() {
+      const res = await SD.api("/api/session/refresh", { userId: SD.activeUserId, batchSize: 10 });
+      if (res.ok) {
+        SD.showToast(`Session Refreshed → Batch #${res.session.refreshCount + 1} (+10 fresh codes, Master Card untouched!).`);
+      } else {
+        SD.showToast(res.error || "Refresh failed");
+      }
+    }
+
+    async function doLogout() {
+      const res = await SD.api("/api/session/logout", { userId: SD.activeUserId });
+      SD.showToast(`Logged out! Wiped ${res.wipedCodes} unused ephemeral session codes.`);
+    }
+
+    function toggleAutoRefresh(checked) {
+      autoRefresh = checked;
+      SD.showToast(autoRefresh ? "Auto-Refresh ON (refreshes automatically at ≤ 2 codes)" : "Auto-Refresh OFF (manual refresh mode)");
+    }
+
+    window.renderPage = function(state) {
+      const user = state.users.find(u => u.id === SD.activeUserId) || state.users[0];
+      const ses = user.activeSession;
+      const mount = document.getElementById("appMount");
+
+      if (!ses) {
+        mount.innerHTML = `
+          <div class="card login-card">
+            <div style="font-size:34px; margin-bottom:8px;">🔐</div>
+            <h2 style="justify-content:center; font-size:20px; margin-bottom:6px;">Post-NP Pay &amp; Chat — Sign In</h2>
+            <p class="muted" style="margin-bottom:18px;">
+              Experience how a real consumer app runs on Post-NP Informatic Security.<br/>
+              Logging in burns <strong>1 Master Identification OTP</strong> (verified by 4-of-5 vaults) to load a fresh batch of <strong>10 ephemeral session codes</strong> so your Master Card can stay offline.
+            </p>
+            <div class="stat-box" style="margin-bottom:18px; text-align:left;">
+              <div class="stat-label">Signing In As</div>
+              <div style="font-size:15px; font-weight:700; margin-top:2px;">${user.name}</div>
+              <div class="muted mono" style="margin-top:2px;">Master ID-OTP Pool: ${user.remainingOtps} / ${user.totalOtps} ready</div>
+            </div>
+            <button class="btn-primary" style="width:100%; padding:11px; font-size:14px;" onclick="doLogin()">
+              Sign In (Burn 1 Master ID-OTP → Load 10 Session Codes)
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const lowCodes = ses.codesRemaining <= 2;
+
+      mount.innerHTML = `
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="stat-box">
+            <div class="stat-label">Active Session</div>
+            <div class="stat-val" style="font-size:18px; color:var(--cyan);">${ses.sessionId}</div>
+            <div class="muted">Master ID-OTP #${ses.idOtpBurned} burned at login</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Session Codes Left</div>
+            <div class="stat-val" style="font-size:20px; color:${lowCodes ? "var(--warning)" : "var(--success)"};">${ses.codesRemaining} / ${ses.batchSize}</div>
+            <div class="muted">Batch #${ses.refreshCount + 1} (${ses.refreshCount} refreshes)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Master Card Status</div>
+            <div class="stat-val" style="font-size:18px; color:var(--success);">OFFLINE SAFE</div>
+            <div class="muted">${user.remainingOtps} Master OTPs untouched</div>
+          </div>
+        </div>
+
+        ${lowCodes ? `
+          <div class="agent-banner AMBER" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <strong>⚠️ Running Low on Session Codes (${ses.codesRemaining} left)!</strong>
+              <div class="muted">Use 1 remaining session code as a refresh token to fetch 10 brand-new codes without touching your Master Card.</div>
+            </div>
+            <button class="btn-warning" onclick="doManualRefresh()">🔄 Refresh Batch Now (+10 Codes)</button>
+          </div>
+        ` : ""}
+
+        <div class="grid-2">
+          <!-- Left: Everyday App Actions -->
+          <div class="card">
+            <h2>
+              <span>Post-NP Pay &amp; Chat — Live App Actions</span>
+              <button class="btn-danger" style="padding:5px 10px; font-size:12px;" onclick="doLogout()">Log Out (Wipe Codes)</button>
+            </h2>
+            <p class="muted" style="margin-top:0;">
+              Click any action below. Each action burns <strong>1 ephemeral session code</strong> and verifies in ~200ns across 5 vaults:
+            </p>
+            <div class="action-grid">
+              <button class="action-tile" onclick="doAction('☕ Bought $5.00 Coffee at Blue Bottle')">
+                <div style="font-weight:700; font-size:14px;">☕ Buy $5 Coffee</div>
+                <div class="muted">5-vault payment shard · 0 reusable card #</div>
+              </button>
+              <button class="action-tile" onclick="doAction('💬 Sent Private 5-Way XOR Text to Elena')">
+                <div style="font-weight:700; font-size:14px;">💬 Send Private Text</div>
+                <div class="muted">5-way XOR chat pad · ~100ms</div>
+              </button>
+              <button class="action-tile" onclick="doAction('💸 Sent $50.00 Tokenized USD to Marcus')">
+                <div style="font-weight:700; font-size:14px;">💸 Send $50 Transfer</div>
+                <div class="muted">Instant atomic settlement · 4/5 IT-BFT</div>
+              </button>
+              <button class="action-tile" onclick="doAction('📈 Executed HFT Limit Order (0ms Finality)')">
+                <div style="font-weight:700; font-size:14px;">📈 HFT Market Order</div>
+                <div class="muted">~200ns Wegman–Carter MAC verify</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live 10-Code Session Tray & Token Refresher -->
+          <div class="card">
+            <h2>
+              <span>Ephemeral Session Code Tray (Batch #${ses.refreshCount + 1})</span>
+              <button class="btn-primary" style="padding:5px 10px; font-size:12px;" onclick="doManualRefresh()">🔄 Refresh Batch</button>
+            </h2>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <span class="muted">Last remaining code acts like an OAuth Refresh Token.</span>
+              <label class="muted" style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" ${autoRefresh ? "checked" : ""} onchange="toggleAutoRefresh(this.checked)" />
+                Auto-Refresh at ≤ 2 codes
+              </label>
+            </div>
+            <div class="session-tray">
+              ${ses.codes.map(c => {
+                const isLastReserve = !c.burned && ses.codesRemaining <= 2;
+                return `
+                  <div class="code-chip ${c.burned ? "burned" : isLastReserve ? "reserve" : ""}">
+                    <div style="font-weight:700;">#${String(c.codeIndex).padStart(2, "0")} ${c.burned ? "BURNED" : isLastReserve ? "REFRESH" : "READY"}</div>
+                    <div style="color:var(--muted); font-size:10px;">0x${c.tagPreview}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+
+        <!-- Session Activity Receipts -->
+        <div class="card">
+          <h2>Live Session Receipts (~200ns MAC Verification Log)</h2>
+          ${ses.recentActions.length ? ses.recentActions.map(a => `
+            <div class="ledger-entry" style="border-left:4px solid var(--cyan); display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong>${a.action}</strong>
+                <div class="muted mono" style="font-size:11px;">Session Code #${a.codeIndex} (0x${a.tagPreview}) burned · Verified in ${a.verifyLatencyNs}ns</div>
+              </div>
+              <span class="muted mono">${new Date(a.timestamp).toLocaleTimeString()}</span>
+            </div>
+          `).join("") : `<p class="muted">No actions yet — click any action tile above to burn your first ephemeral session code!</p>`}
+        </div>
+      `;
+    };
+
+    SD.init("/app-demo");
+  </script>
+</body>
+</html>
