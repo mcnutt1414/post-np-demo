@@ -102,6 +102,7 @@ window.SD = {
           </div>
           <div class="toolbar">
             <button id="openWalkthroughBtn" class="btn-primary" style="padding:6px 11px;">▶ Walkthrough</button>
+            <button id="loginSessionBtn" class="btn-ghost" style="padding:6px 10px; border-color:var(--cyan); color:var(--cyan);" title="Burn 1 Master ID-OTP to mint 25 ephemeral session codes">🔐 Login Session</button>
             <span class="muted">Acting as:</span>
             <select id="activeUserSelect"></select>
             <a href="/agent" id="agentStatusLink" class="badge" style="text-decoration:none; padding:6px 10px;">Agent: Detached</a>
@@ -121,6 +122,15 @@ window.SD = {
 
     document.getElementById("openWalkthroughBtn").addEventListener("click", () => {
       if (window.openWalkthroughPopup) window.openWalkthroughPopup(0);
+    });
+
+    document.getElementById("loginSessionBtn").addEventListener("click", async () => {
+      const res = await this.api("/api/session/login", { userId: this.activeUserId, batchSize: 25 });
+      if (res.ok) {
+        this.showToast(`Session ${res.session.sessionId} active! Burned Master ID-OTP #${res.session.idOtpBurned} → 25 ephemeral session codes issued.`);
+      } else {
+        this.showToast(`Login failed: ${res.error}`);
+      }
     });
 
     document.getElementById("activeUserSelect").addEventListener("change", async (e) => {
@@ -147,6 +157,19 @@ window.SD = {
       sel.innerHTML = this.state.users.map(u =>
         `<option value="${u.id}" ${u.id === this.activeUserId ? "selected" : ""}>${u.name} (${u.remainingOtps} OTPs)</option>`
       ).join("");
+    }
+    const loginBtn = document.getElementById("loginSessionBtn");
+    if (loginBtn) {
+      const cur = this.state.users.find(u => u.id === this.activeUserId);
+      if (cur && cur.activeSession) {
+        loginBtn.textContent = `🔐 Session: ${cur.activeSession.codesRemaining} codes`;
+        loginBtn.style.borderColor = "var(--success)";
+        loginBtn.style.color = "var(--success)";
+      } else {
+        loginBtn.textContent = "🔐 Login Session (ID-OTP)";
+        loginBtn.style.borderColor = "var(--cyan)";
+        loginBtn.style.color = "var(--cyan)";
+      }
     }
     const link = document.getElementById("agentStatusLink");
     if (link) {

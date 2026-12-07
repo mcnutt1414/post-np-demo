@@ -174,6 +174,11 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ...result, state: getFullState() });
       }
 
+      if (url.pathname === "/api/session/login") {
+        const result = registry.loginSession(body.userId || "granny", Number(body.batchSize || 25));
+        return sendJson(res, 200, { ...result, state: getFullState() });
+      }
+
       if (url.pathname === "/api/simulate/replay") {
         const result = registry.simulateReplayAttack(body.userId || "granny");
         return sendJson(res, 200, { ...result, state: getFullState() });
