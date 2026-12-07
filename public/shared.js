@@ -51,10 +51,10 @@ window.SD = {
       <aside class="sidebar" id="sidebar">
         <div>
           <div class="sidebar-brand">
-            <div class="brand-icon">SD</div>
+            <div class="brand-icon">NP</div>
             <div>
-              <h1>Sovereign Deed</h1>
-              <span>P=NP-RESISTANT v1.2</span>
+              <h1>Post-NP Security</h1>
+              <span>INFORMATIC PROTOCOL</span>
             </div>
           </div>
 

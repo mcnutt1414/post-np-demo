@@ -10,10 +10,10 @@ const PORT = Number(process.env.PORT || 3456);
 // Resolve from sibling umbrella submodules if present, otherwise from installed packages
 const coreMod = fs.existsSync(path.join(__dirname, "../core/index.js"))
   ? await import("../core/index.js")
-  : await import("sovereign-deed-core");
+  : await import("post-np-core");
 const agentMod = fs.existsSync(path.join(__dirname, "../agent/index.js"))
   ? await import("../agent/index.js")
-  : await import("sovereign-deed-agent");
+  : await import("post-np-agent");
 
 const { createDemoRegistry, GlobalNetworkSimulator } = coreMod;
 const { PersonalSecurityAgent } = agentMod;

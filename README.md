@@ -1,6 +1,6 @@
-# sovereign-deed-demo
+# post-np-demo — Post-NP Informatic Security (Interactive Demo)
 
-Interactive multi-page web UI & **19-Slide Animated Keynote Walkthrough** showcasing the Sovereign Deed protocol and optional Granny Guardian watchtower.
+Interactive multi-page web UI & **19-Slide Animated Keynote Walkthrough** showcasing **Post-NP Informatic Security** and the optional Granny Guardian watchtower.
 
 ## Pages
 * `/` — **Home & Deeds** + **19-Slide Animated Walkthrough Popup**
@@ -19,7 +19,7 @@ npm start
 ```
 
 ## Ecosystem Repos
-* **Core Protocol:** [sovereign-deed-core](https://github.com/mcnutt1414/sovereign-deed-core)
-* **Detached Watchtower Agent:** [sovereign-deed-agent](https://github.com/mcnutt1414/sovereign-deed-agent)
-* **Interactive Demo (this repo):** `sovereign-deed-demo`
-* **Composed Umbrella Repo:** [security-agent](https://github.com/mcnutt1414/security-agent)
+* **Core Protocol:** [post-np-core](https://github.com/mcnutt1414/post-np-core)
+* **Detached Watchtower Agent:** [post-np-agent](https://github.com/mcnutt1414/post-np-agent)
+* **Interactive Demo (this repo):** [post-np-demo](https://github.com/mcnutt1414/post-np-demo)
+* **Composed Umbrella Repo:** [post-np-informatic-security](https://github.com/mcnutt1414/post-np-informatic-security)
