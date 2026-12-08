@@ -34,6 +34,7 @@ const PAGE_ROUTES = {
   "/global-network": "global-network.html",
   "/ledger": "ledger.html",
   "/brief": "brief.html",
+  "/whitepaper": "whitepaper.html",
 };
 
 const STATIC_ASSETS = {

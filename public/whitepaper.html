@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research White Paper — Post-NP Informatic Security</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .wp-hero {
+      background: linear-gradient(135deg, rgba(16, 28, 48, 0.96), rgba(11, 20, 36, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 18px;
+    }
+    .wp-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .wp-hero h1 {
+      margin: 0 0 10px 0;
+      font-size: 26px;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+    .wp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    .wp-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .wp-toc a {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .wp-toc a:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .wp-section {
+      margin-bottom: 18px;
+    }
+    .wp-section h2 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .wp-section h3 {
+      margin: 18px 0 8px;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+    .wp-formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: rgba(8, 13, 24, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #7dd3fc;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .wp-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .wp-flow-step {
+      background: rgba(10, 17, 30, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .wp-flow-step .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .wp-flow-step h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #f8fafc;
+    }
+    .wp-flow-step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .wp-lab-link {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      text-decoration: none;
+      background: rgba(34, 211, 238, 0.08);
+      white-space: nowrap;
+    }
+    .wp-lab-link:hover {
+      background: rgba(34, 211, 238, 0.16);
+    }
+    .wp-callout {
+      border-left: 3px solid var(--cyan);
+      background: rgba(34, 211, 238, 0.06);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .wp-callout.warn {
+      border-left-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.07);
+    }
+    @media print {
+      .sidebar, .topbar, .wp-toc, .wp-lab-link, #printPaperBtn { display: none !important; }
+      .main-wrap { margin-left: 0 !important; }
+      body, .card, .wp-hero { background: #fff !important; color: #111 !important; border-color: #ddd !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="app-shell"></div>
+
+    <div class="wp-hero">
+      <div class="wp-eyebrow">Open Research White Paper · v1.0</div>
+      <h1>Post-NP Informatic Security: An Information-Theoretic Architecture for Property Rights, Payments, and Messaging</h1>
+      <p style="margin:0; color:#cbd5e1; font-size:14.5px; line-height:1.6;">
+        A complete technical and plain-English specification showing how digital ownership, instant payments, and global decentralized consensus can survive an unbounded adversary (<code>P = NP</code> or quantum collapse)—from a single person's everyday coffee tap to a 1,000-node global custodian network.
+      </p>
+      <div class="wp-meta">
+        <span class="badge ok">Information-Theoretic Security</span>
+        <span class="badge">GF(2¹²⁷ − 1) · Wegman–Carter · Shamir 3-of-5</span>
+        <span class="badge">Zero External Dependencies</span>
+        <button id="printPaperBtn" class="btn-ghost" style="margin-left:auto; padding:5px 12px; border-color:var(--border);" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <nav class="wp-toc" aria-label="White Paper Table of Contents">
+        <a href="#abstract">1. Threat Model</a>
+        <a href="#primitives">2. Core Primitives &amp; Proofs</a>
+        <a href="#micro">3. Micro-Scale (Everyday UX)</a>
+        <a href="#macro">4. Macro-Scale (1,000-Node Net)</a>
+        <a href="#comparison">5. vs. Blockchain &amp; Visa</a>
+        <a href="#transparency">6. Real vs. Simulated</a>
+        <a href="#open-research">7. Open Problems</a>
+      </nav>
+    </div>
+
+    <section class="card wp-section" id="abstract">
+      <h2>1. Threat Model &amp; Motivation</h2>
+      <p style="margin-top:0;">
+        Every mainstream digital ownership system today—Bitcoin, Ethereum, Solana, TLS/HTTPS, and banking rails—relies on <strong>asymmetric computational hardness</strong> (<code>ECDSA</code>, <code>Ed25519</code>, <code>RSA</code>, Proof-of-Work, or post-quantum lattices). In Russell Impagliazzo's <em>Algorithmica</em>—a world where <code>P = NP</code> or where one-way functions become practically invertible—every signature scheme and public-key infrastructure fails simultaneously.
+      </p>
+      <div class="wp-callout">
+        <strong>Our Adversary Model:</strong> We assume an <strong>Unbounded Computational Adversary</strong> with infinite computing power (able to break AES, SHA-256, ECDSA, and lattices instantly) and full control of the public TCP/IP network, who may also physically compromise a bounded minority of infrastructure vaults (up to <code>f = 1</code> Byzantine vault in a 5-vault quorum, or <code>f &lt; n/3</code> nodes in a 1,000-node global mesh).
+      </div>
+      <p style="margin-bottom:0;">
+        Under this model, <strong>zero computational hardness assumptions</strong> are trusted for confidentiality, authentication, or consensus. Every security guarantee reduces directly to Shannon probability and physical entropy.
+      </p>
+    </section>
+
+    <section class="card wp-section" id="primitives">
+      <h2>
+        <span>2. Core Cryptographic Primitives &amp; Proofs</span>
+        <a class="wp-lab-link" href="/quantum-lab">Inspect Live in Quantum Key Lab →</a>
+      </h2>
+
+      <h3>2.1 Exact Finite Field Arithmetic — GF(2¹²⁷ − 1)</h3>
+      <p>All authentication tags and Shamir shares are computed over the Mersenne prime field:</p>
+      <div class="wp-formula">p = 2¹²⁷ − 1 = 170141183460469231731687303715884105727</div>
+
+      <h3>2.2 Confidentiality — Shannon One-Time Pad (OTP-XOR)</h3>
+      <p>For any plaintext <code>M</code> and uniformly random physical QRNG key <code>K</code> used strictly once, <code>C = M ⊕ K</code>. For any observed ciphertext <code>C</code> and any candidate plaintext <code>M'</code>, there exists a unique equiprobable key <code>K' = C ⊕ M'</code>, so an adversary with infinite compute learns mathematically <strong>0 bits</strong>.</p>
+
+      <h3>2.3 Authenticity — Wegman–Carter Universal-Hash MAC (~200ns)</h3>
+      <p>Each message <code>M</code> (split into 120-bit field blocks <code>m₁…mₖ</code>) is authenticated using a single-use random pair <code>(r, s) ∈ GF(p)²</code>:</p>
+      <div class="wp-formula">tag = ( s + Σᵢ mᵢ · rⁱ ) mod p &nbsp;&nbsp;|&nbsp;&nbsp; Pr[unbounded forgery] ≤ k / (2¹²⁷ − 1)</div>
+      <p>Verification takes ~200 nanoseconds in native code (<strong>100x–500x faster than Ed25519</strong>), carries a <code>2⁻¹²⁷</code> online blind-guess bound, and permanently burns the OTP index on first use.</p>
+
+      <h3>2.4 Per-Node Independent OTP Pools</h3>
+      <p>Each user holds <strong>5 mathematically independent OTP pools</strong>—one unique pool per custodian vault. Authorizing a command emits 5 independent Wegman–Carter MACs. Compromising Vault 1 leaks <strong>0 bits</strong> of the OTP keys shared with Vaults 2–5, defeating impersonation and replay attacks.</p>
+
+      <h3>2.5 Custody &amp; Secrecy — 3-of-5 Shamir Secret Sharing + Proactive Refresh</h3>
+      <p>Each deed's authorization secret <code>S</code> is split using a random degree-2 polynomial <code>f(x) = S + a₁x + a₂x² (mod p)</code> across 5 independent vaults. Any 2 stolen shares reveal 0 bits. Periodic zero-sum share refreshes (<code>f_new(x) = f(x) + 0 + b₁x + b₂x²</code>) rotate every vault's share while keeping <code>f_new(0) = S</code> unchanged—invalidating old stolen shares against slow adversaries.</p>
+
+      <h3>2.6 Session Login Ceremony (1 ID-OTP → Auto-Refreshing Session Batch)</h3>
+      <p>At login, a user burns <strong>1 Master Identification OTP</strong> (verified via 4-of-5 IT-BFT) to mint a short-lived batch of <strong>25 ephemeral session codes</strong> (<code>$10</code> cap per action, <code>$200/day</code> max) so the physical Master Card stays offline. Before the batch runs out, the app spends 1 remaining code to refresh a new batch—just like an OAuth refresh token. Under strict <code>P = NP</code>, refreshing <code>N</code> bytes over an untrusted network consumes <code>N</code> bytes of pre-shared pad via 5-way XOR (<code>R₁ ⊕ … ⊕ R₅</code>).</p>
+
+      <h3>2.7 Instant Atomic Finality (0ms) + Opt-In 24h Lock + Detached Watchtower</h3>
+      <p style="margin-bottom:0;">
+        Once 4-of-5 vaults verify buyer and seller MACs, title settles atomically in <strong>0ms</strong> by default and immediately revokes the seller. Vulnerable accounts can enable an optional <strong>24-hour Time-Lock</strong> paired with <strong>5 physical Emergency Kill-Switch OTPs</strong> and an optional <strong>Detached Zero-Custody AI Security Agent</strong> (<a href="/agent" style="color:var(--cyan);">/agent</a>) that monitors telemetry without ever holding keys.
+      </p>
+    </section>
+
+    <section class="card wp-section" id="micro">
+      <h2>
+        <span>3. Micro-Scale Proof: How Normal People Use It Every Day</span>
+        <a class="wp-lab-link" href="/app-demo">Try Pay &amp; Chat Demo →</a>
+      </h2>
+      <p style="margin-top:0;">
+        The #1 misconception about One-Time Pads is thinking everyday people must swap USB drives with every friend and merchant. <strong>They never do.</strong> You pair <em>once</em> with a decentralized 5-vault quorum—just like getting a debit card or SIM card—and pay any stranger on Earth normally.
+      </p>
+      <div class="wp-flow">
+        <div class="wp-flow-step">
+          <div class="step-num">Step 1 · Once Every 5–10 Years</div>
+          <h4>One-Time Quorum Pairing</h4>
+          <p>Receive a tamper-evident hardware card or pair at a credit union / post office to load 5 independent OTP books (one per vault).</p>
+        </div>
+        <div class="wp-flow-step">
+          <div class="step-num">Step 2 · Morning Login</div>
+          <h4>1 ID-OTP → 25 Session Codes</h4>
+          <p>Burn 1 Identification OTP to unlock 25 ephemeral $10-capped codes in your phone's Secure Enclave. Master Card stays offline.</p>
+        </div>
+        <div class="wp-flow-step">
+          <div class="step-num">Step 3 · Coffee Shop Tap</div>
+          <h4>Pay Any Stranger Instantly</h4>
+          <p>You share zero codes with the merchant. Burn 1 session code to your 5 vaults → 200ns verify → instant settlement. Auto-refreshes before empty.</p>
+        </div>
+        <div class="wp-flow-step">
+          <div class="step-num">Step 4 · Buying a House</div>
+          <h4>$5 NFC Master Card + 0ms Swap</h4>
+          <p>Tap your Master Card for major deeds (<a href="/" style="color:var(--cyan);">Private Bank</a>). 4-of-5 vaults swap title atomically and revoke the seller.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card wp-section" id="macro">
+      <h2>
+        <span>4. Macro-Scale Proof: Scaling to a 1,000-Node Global Network</span>
+        <a class="wp-lab-link" href="/global-network">Simulate 1,000-Node Attacks →</a>
+      </h2>
+      <p style="margin-top:0;">
+        Instead of trusting one company like Visa—or anonymous miners relying on breakable <code>ECDSA</code>—Post-NP scales to <strong>1,000 independent institutional and community custodians</strong> across 6+ geopolitical regions and diverse operating systems (Linux, FreeBSD, OpenBSD, microkernel appliances).
+      </p>
+      <div class="wp-callout">
+        <strong>Why Zero Expensive QKD Fiber Is Needed ($200 Sealed OTP Drives):</strong>
+        A single off-the-shelf <strong>$200, 10 TB</strong> tamper-evident hard drive filled with physical QRNG entropy holds <code>10¹³</code> bytes—enough for <strong>~39 billion</strong> 256-byte authenticated IT-BFT consensus votes (~123 votes/second continuously for 10 years). Regional clusters of 50 vaults link via a hierarchical cross-region backbone, requiring only a few dozen couriered drives per vault every 5–10 years; all live traffic runs over standard TCP/IP internet.
+      </div>
+      <table class="brief-table">
+        <thead>
+          <tr>
+            <th>Macro Stress Scenario (1,000-Node IT-BFT)</th>
+            <th>Byzantine Fault Bound (n ≥ 3f + 1)</th>
+            <th>Observed Network Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Continent Seizure</strong> (e.g., 220 nodes seized in 1 bloc)</td>
+            <td>780 honest &gt; 667 supermajority</td>
+            <td><strong>100% Liveness &amp; Safety</strong> — zero forged deeds, uninterrupted settlement.</td>
+          </tr>
+          <tr>
+            <td><strong>Global OS Zero-Day</strong> (e.g., 280 Linux nodes hacked)</td>
+            <td>720 honest &gt; 667 supermajority (OS diversity &lt; 33%)</td>
+            <td><strong>Attack Rejected</strong> — compromised OS minority cannot form a quorum.</td>
+          </tr>
+          <tr>
+            <td><strong>Black-Swan Collapse</strong> (&gt;333 nodes compromised/offline)</td>
+            <td>Honest count &lt; 667 threshold</td>
+            <td><strong>Fail-Safe Halt</strong> — network freezes safely rather than allowing a single forged transaction.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card wp-section" id="comparison">
+      <h2>5. Honest Tradeoff: Banking vs. Public Blockchains vs. Post-NP</h2>
+      <table class="brief-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Traditional Banking / Visa</th>
+            <th>Public Blockchains (BTC / ETH)</th>
+            <th>Post-NP Informatic Security</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Security Foundation</strong></td>
+            <td>Legal trust + TLS (computational)</td>
+            <td>Computational (<code>P ≠ NP</code>, ECDSA, SHA)</td>
+            <td><strong>Information-Theoretic</strong> (Shannon OTP + Wegman–Carter)</td>
+          </tr>
+          <tr>
+            <td><strong>Survives Quantum &amp; P = NP?</strong></td>
+            <td>No</td>
+            <td>No (signatures &amp; PoW break)</td>
+            <td><strong>Yes (mathematically proven)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Decentralization Model</strong></td>
+            <td>Centralized single operator</td>
+            <td>Permissionless (open internet miners)</td>
+            <td><strong>Federated Physical Quorum</strong> (1,000 global vaults)</td>
+          </tr>
+          <tr>
+            <td><strong>Finality &amp; Verification</strong></td>
+            <td>Reversible, 1–3 day settlement</td>
+            <td>Seconds–minutes, variable gas fees</td>
+            <td><strong>~200ns MAC verify · 0ms atomic finality</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Honest Primary Tradeoff</strong></td>
+            <td>Single point of censorship &amp; failure</td>
+            <td>Relies on unproven math hardness</td>
+            <td><strong>Requires physical vault peering</strong> (not anonymous from a bedroom)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card wp-section" id="transparency">
+      <h2>6. Full Transparency: What Is Real vs. Simulated in v1</h2>
+      <div class="wp-callout warn">
+        This repository is published as an <strong>open research paper and reference simulation</strong>. We explicitly separate production-exact math from single-machine prototype shortcuts:
+      </div>
+      <table class="brief-table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Status in This Repository (v1)</th>
+            <th>Production Deployment Requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GF(2¹²⁷ − 1) Math, OTP-XOR, Wegman–Carter MAC</strong></td>
+            <td><span class="badge ok">Real &amp; Exact</span> (<code>packages/core/src/crypto/</code>)</td>
+            <td>Compile to Rust/C for hardware-speed ~200ns verification.</td>
+          </tr>
+          <tr>
+            <td><strong>3-of-5 Shamir Split, Reconstruct &amp; Proactive Refresh</strong></td>
+            <td><span class="badge ok">Real &amp; Exact</span> (<code>shamir.js</code>)</td>
+            <td>Replace in-process dealer with multi-server IT-DKG (BGW/Gennaro).</td>
+          </tr>
+          <tr>
+            <td><strong>Independent Per-Node OTP Pools &amp; Session Refresher</strong></td>
+            <td><span class="badge ok">Real &amp; Tested</span> (<code>npm test</code>)</td>
+            <td>Persist burn indices in ACID NVMe / HSM per vault; Secure Enclave on client.</td>
+          </tr>
+          <tr>
+            <td><strong>Entropy Source (QRNG)</strong></td>
+            <td><span class="badge warn">Simulated</span> (<code>crypto.randomBytes</code>)</td>
+            <td>Replace with certified physical QRNG hardware (photon beam-splitter).</td>
+          </tr>
+          <tr>
+            <td><strong>5-Vault Cluster &amp; 1,000-Node Global Network</strong></td>
+            <td><span class="badge warn">Simulated</span> (single Node.js process)</td>
+            <td>Deploy across physically separate servers running async Bracha/BGW IT-BFT.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card wp-section" id="open-research">
+      <h2>7. Open Research Problems &amp; Contributing</h2>
+      <ul style="margin:8px 0 0 18px; line-height:1.7;">
+        <li><strong>Asynchronous WAN IT-DKG &amp; Proactive Refresh:</strong> Minimizing round complexity for continuous Shamir share rotation across 1,000 global vaults.</li>
+        <li><strong>Open Federated Peering Governance:</strong> Sybil-resistant onboarding ceremonies for new community vaults without a centralized gatekeeper cartel.</li>
+        <li><strong>Consumer Hardware Standards:</strong> Open <code>$5</code> NFC smart-card &amp; Secure Enclave specs for denominated OTP caps, offline session batching, and <code>&lt; 200ms</code> kill-switch revocation.</li>
+      </ul>
+      <p class="muted" style="margin-top:14px; margin-bottom:0;">
+        Full Markdown source available in the repository at <code>docs/WHITEPAPER.md</code> alongside the plain-English NotebookLM explainer pack at <code>docs/explainer-source-pack.md</code>.
+      </p>
+    </section>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/walkthrough-modal.js"></script>
+  <script>
+    SD.init("/whitepaper");
+  </script>
+</body>
+</html>

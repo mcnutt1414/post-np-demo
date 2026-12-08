@@ -9,6 +9,7 @@ const PAGE_META = {
   "/custodians": { title: "5-Vault Custodians", sub: "Sealed-OTP inter-node mesh & live attack tests" },
   "/global-network": { title: "1,000-Node Global Net", sub: "Decentralized world map, seizures & OS zero-day tests" },
   "/ledger": { title: "Audit Ledger", sub: "Immutable deeds, sessions & security proof log" },
+  "/whitepaper": { title: "Research White Paper", sub: "Micro-to-macro proofs, everyday UX & 1,000-node scaling" },
   "/brief": { title: "Cryptographer Brief", sub: "First-principles architecture, math & research roadmap" },
 };
 
@@ -80,6 +81,7 @@ window.SD = {
 
           <div class="nav-group-label">Research Docs</div>
           <nav class="sidebar-nav">
+            <a href="/whitepaper" class="${activeRoute === "/whitepaper" ? "active" : ""}">${ICONS.brief} Research White Paper</a>
             <a href="/brief" class="${activeRoute === "/brief" ? "active" : ""}">${ICONS.brief} Cryptographer Brief</a>
           </nav>
         </div>
