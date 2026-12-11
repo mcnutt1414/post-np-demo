@@ -64,36 +64,9 @@
       </div>
 
       <div class="canvas-wrap" style="position:relative; height:360px;">
-        <!-- Exact Equirectangular SVG World Map (x = lon + 180, y = 90 - lat) aligned with 1,000-node projection -->
-        <svg id="worldMapSvg" viewBox="0 0 360 160" preserveAspectRatio="none" aria-hidden="true"
-             style="position:absolute; left:20px; top:15px; width:calc(100% - 40px); height:calc(100% - 30px); pointer-events:none; z-index:0;">
-          <g fill="#161616" stroke="#3a3a3a" stroke-width="0.9" stroke-linejoin="round">
-            <!-- North America -->
-            <path d="M 14,22 L 32,18 L 54,20 L 72,18 L 96,24 L 116,32 L 122,42 L 112,48 L 103,53 L 98,62 L 90,64 L 84,71 L 92,76 L 97,81 L 91,82 L 82,76 L 74,72 L 66,64 L 58,56 L 54,48 L 46,40 L 34,34 L 22,31 Z" />
-            <!-- Greenland -->
-            <path d="M 128,8 L 146,8 L 154,18 L 144,29 L 132,26 L 126,16 Z" />
-            <!-- South America -->
-            <path d="M 98,81 L 108,80 L 120,84 L 134,92 L 145,98 L 143,108 L 136,118 L 128,128 L 120,138 L 112,146 L 106,144 L 106,132 L 104,118 L 100,104 L 96,92 Z" />
-            <!-- Europe -->
-            <path d="M 171,52 L 170,46 L 178,43 L 174,38 L 180,32 L 188,24 L 198,19 L 208,21 L 216,28 L 222,36 L 218,45 L 210,49 L 204,52 L 196,52 L 192,48 L 186,52 L 178,53 Z" />
-            <!-- UK / Ireland -->
-            <path d="M 171,36 L 176,34 L 178,40 L 173,41 Z" />
-            <!-- Africa -->
-            <path d="M 168,58 L 182,54 L 196,56 L 210,59 L 216,66 L 222,74 L 231,79 L 226,90 L 220,102 L 214,114 L 206,125 L 198,125 L 192,115 L 188,102 L 186,90 L 178,86 L 168,82 L 162,74 L 163,65 Z" />
-            <!-- Madagascar -->
-            <path d="M 225,103 L 229,104 L 228,116 L 224,115 Z" />
-            <!-- Asia -->
-            <path d="M 216,28 L 232,20 L 258,18 L 288,20 L 318,22 L 342,26 L 346,35 L 330,42 L 318,52 L 312,60 L 304,68 L 294,74 L 286,84 L 280,82 L 274,74 L 266,72 L 258,82 L 252,78 L 246,66 L 238,66 L 230,74 L 220,66 L 212,56 L 218,46 L 222,36 Z" />
-            <!-- Japan -->
-            <path d="M 316,49 L 322,47 L 324,56 L 318,59 Z" />
-            <!-- Indonesia / Maritime SE Asia -->
-            <path d="M 278,90 L 296,92 L 308,96 L 304,99 L 288,96 L 276,94 Z" />
-            <!-- Australia / Oceania -->
-            <path d="M 294,108 L 308,104 L 322,106 L 334,114 L 335,126 L 326,134 L 312,134 L 298,128 L 292,118 Z" />
-            <!-- New Zealand -->
-            <path d="M 346,128 L 352,126 L 354,136 L 348,139 Z" />
-          </g>
-        </svg>
+        <!-- Exact Natural Earth 110m Equirectangular World Map (x = lon + 180, y = 90 - lat) -->
+        <img id="worldMapSvg" src="/world-map.svg" alt="" aria-hidden="true"
+             style="position:absolute; left:20px; top:15px; width:calc(100% - 40px); height:calc(100% - 30px); pointer-events:none; z-index:0; user-select:none;" />
         <canvas id="worldCanvas" height="360" style="position:relative; z-index:1; background:transparent;"></canvas>
       </div>
     </div>

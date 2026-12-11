@@ -42,6 +42,7 @@ const STATIC_ASSETS = {
   "/shared.js": { file: "shared.js", type: "application/javascript; charset=utf-8" },
   "/walkthrough-modal.js": { file: "walkthrough-modal.js", type: "application/javascript; charset=utf-8" },
   "/mosaic-shader.js": { file: "mosaic-shader.js", type: "application/javascript; charset=utf-8" },
+  "/world-map.svg": { file: "world-map.svg", type: "image/svg+xml; charset=utf-8" },
 };
 
 function sendJson(res, status, data) {
