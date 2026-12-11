@@ -43,38 +43,34 @@ window.SD = {
   },
 
   mountAuditModal() {
-    if (document.getElementById("auditModalBackdrop")) return;
-    const backdrop = document.createElement("div");
-    backdrop.id = "auditModalBackdrop";
-    backdrop.className = "audit-backdrop";
-    backdrop.innerHTML = `
-      <div class="audit-modal" role="dialog" aria-modal="true" aria-label="Live Audit Log">
-        <div class="audit-modal-head">
-          <div>
-            <div style="font-weight:700; font-size:15px; color:#fff;">Live Audit Ledger</div>
-            <div class="muted" style="font-size:11.5px;">Real-time cryptographic events from this session</div>
-          </div>
-          <button class="btn-ghost" id="closeAuditModalBtn" style="padding:4px 10px;">Close ✕</button>
+    if (document.getElementById("auditDrawer")) return;
+    const drawer = document.createElement("aside");
+    drawer.id = "auditDrawer";
+    drawer.className = "audit-drawer";
+    drawer.setAttribute("aria-label", "Live Audit Ledger Sidebar");
+    drawer.innerHTML = `
+      <div class="audit-modal-head">
+        <div>
+          <div style="font-weight:700; font-size:14.5px; color:#fff;">Live Audit Ledger</div>
+          <div class="muted" style="font-size:11.5px;">Streams real-time events as you use the demo</div>
         </div>
-        <div class="audit-modal-body">
-          <div class="filter-pills" id="auditModalFilters">
-            <button data-f="ALL" class="active">All</button>
-            <button data-f="TRANSFERS">Deeds &amp; Transfers</button>
-            <button data-f="SESSIONS">Sessions</button>
-            <button data-f="SECURITY">Attacks &amp; Freezes</button>
-            <button data-f="KEYS">Keys &amp; Refreshes</button>
-          </div>
-          <div id="auditModalList"></div>
+        <button class="btn-ghost" id="closeAuditModalBtn" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="audit-modal-body">
+        <div class="filter-pills" id="auditModalFilters">
+          <button data-f="ALL" class="active">All</button>
+          <button data-f="TRANSFERS">Deeds</button>
+          <button data-f="SESSIONS">Sessions</button>
+          <button data-f="SECURITY">Security</button>
+          <button data-f="KEYS">Keys</button>
         </div>
+        <div id="auditModalList"></div>
       </div>
     `;
-    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
 
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) backdrop.classList.remove("open");
-    });
     document.getElementById("closeAuditModalBtn").addEventListener("click", () => {
-      backdrop.classList.remove("open");
+      drawer.classList.remove("open");
     });
     document.querySelectorAll("#auditModalFilters button").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -86,6 +82,16 @@ window.SD = {
     });
   },
 
+  toggleAuditDrawer(filter = "ALL") {
+    this.mountAuditModal();
+    const drawer = document.getElementById("auditDrawer");
+    if (drawer.classList.contains("open") && filter === this.auditFilter) {
+      drawer.classList.remove("open");
+      return;
+    }
+    this.openAuditModal(filter);
+  },
+
   openAuditModal(filter = "ALL") {
     this.mountAuditModal();
     this.auditFilter = filter;
@@ -93,7 +99,7 @@ window.SD = {
       b.classList.toggle("active", b.dataset.f === filter);
     });
     this.renderAuditModal();
-    document.getElementById("auditModalBackdrop").classList.add("open");
+    document.getElementById("auditDrawer").classList.add("open");
   },
 
   renderAuditModal() {
@@ -141,18 +147,18 @@ window.SD = {
             </div>
           </div>
 
-          <div class="nav-group-label">Demos</div>
-          <nav class="sidebar-nav">
-            <a href="/" class="${activeRoute === "/" || activeRoute === "/bank-demo" ? "active" : ""}">${ICONS.home} Private Bank &amp; Deeds</a>
-            <a href="/app-demo" class="${activeRoute === "/app-demo" ? "active" : ""}">${ICONS.chat} Pay &amp; Chat App</a>
-            <a href="/agent" class="${activeRoute === "/agent" ? "active" : ""}">${ICONS.agent} Security Agent <span id="sideAgentPill" class="nav-pill">OFF</span></a>
-          </nav>
-
           <div class="nav-group-label">Crypto &amp; Network Labs</div>
           <nav class="sidebar-nav">
             <a href="/quantum-lab" class="${activeRoute === "/quantum-lab" ? "active" : ""}">${ICONS.lab} Quantum Key Lab</a>
             <a href="/custodians" class="${activeRoute === "/custodians" ? "active" : ""}">${ICONS.vaults} 5-Vault Custodians</a>
             <a href="/global-network" class="${activeRoute === "/global-network" ? "active" : ""}">${ICONS.globe} 1,000-Node Global Net</a>
+          </nav>
+
+          <div class="nav-group-label">Demos</div>
+          <nav class="sidebar-nav">
+            <a href="/" class="${activeRoute === "/" || activeRoute === "/bank-demo" ? "active" : ""}">${ICONS.home} Private Bank &amp; Deeds</a>
+            <a href="/app-demo" class="${activeRoute === "/app-demo" ? "active" : ""}">${ICONS.chat} Pay &amp; Chat App</a>
+            <a href="/agent" class="${activeRoute === "/agent" ? "active" : ""}">${ICONS.agent} Security Agent <span id="sideAgentPill" class="nav-pill">OFF</span></a>
           </nav>
 
           <div class="nav-group-label">Research</div>
@@ -206,7 +212,7 @@ window.SD = {
     });
 
     document.getElementById("openAuditLogBtn").addEventListener("click", () => {
-      this.openAuditModal("ALL");
+      this.toggleAuditDrawer("ALL");
     });
 
     document.getElementById("activeUserSelect").addEventListener("change", async (e) => {
@@ -268,9 +274,9 @@ window.SD = {
       `;
     }
 
-    // Keep audit modal fresh if currently open
-    const backdrop = document.getElementById("auditModalBackdrop");
-    if (backdrop && backdrop.classList.contains("open")) {
+    // Keep audit right sidebar fresh if currently open
+    const drawer = document.getElementById("auditDrawer");
+    if (drawer && drawer.classList.contains("open")) {
       this.renderAuditModal();
     }
 

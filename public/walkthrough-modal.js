@@ -236,13 +236,50 @@
     ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
   }
 
+  const WT_BAYER4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ];
+
+  function drawMosaicBackdrop(ctx, W, H, t) {
+    ctx.fillStyle = "#050505";
+    ctx.fillRect(0, 0, W, H);
+    const block = 10;
+    const cols = Math.ceil(W / block);
+    const rows = Math.ceil(H / block);
+    const sec = t * 0.0007;
+    for (let gy = 0; gy < rows; gy++) {
+      const v = (gy + 0.5) / rows;
+      for (let gx = 0; gx < cols; gx++) {
+        const u = (gx + 0.5) / cols;
+        const wave = Math.sin(u * 10 + sec) * Math.cos(v * 7 - sec * 0.8) * 0.5 + 0.5;
+        const rad = Math.hypot(u - 0.5, v - 0.5);
+        const lum = Math.max(0, (wave * 0.65 + (0.55 - rad) * 0.45) * 0.24);
+        const thresh = (WT_BAYER4[gy & 3][gx & 3] + 0.5) / 16;
+        if (lum > thresh * 0.22) {
+          const c = Math.min(44, Math.round(lum * 160));
+          ctx.fillStyle = `rgb(${c},${c},${c})`;
+          ctx.fillRect(gx * block, gy * block, block - 1, block - 1);
+        }
+      }
+    }
+  }
+
+  function drawMosaicGridPass(ctx, W, H) {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+    for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
+    for (let x = 0; x < W; x += 4) ctx.fillRect(x, 0, 1, H);
+  }
+
   function drawLoop(t) {
     if (!wtOpen) return;
     const c = document.getElementById("wtCanvas");
     if (c && c.width > 0) {
       const ctx = c.getContext("2d");
       const W = c.width, H = c.height;
-      ctx.clearRect(0, 0, W, H);
+      drawMosaicBackdrop(ctx, W, H, t);
       const fns = [
         drawProblemMerged, drawPremise,
         drawQrng, drawOtpXor, drawMac, drawShamirStatic, drawShamirRefresh, drawBft,
@@ -250,6 +287,7 @@
         drawGettingOtps, drawVisaToBank, drawPrivateText, drawHouseSale, drawBillionWire, drawStolenCard, drawAgentSidecar,
       ];
       if (fns[wtStep]) fns[wtStep](ctx, W, H, t);
+      drawMosaicGridPass(ctx, W, H);
     }
     wtAnimId = requestAnimationFrame(drawLoop);
   }

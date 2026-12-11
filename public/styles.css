@@ -470,41 +470,37 @@ table.brief-table th { color: var(--muted); font-weight: 600; }
   z-index: 250;
 }
 
-/* Inline Audit Log Modal (accessible right over any demo) */
-.audit-backdrop {
+/* Right Slide-Out Audit Ledger Sidebar (non-blocking so you can watch live events) */
+.audit-drawer {
   position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(6px);
-  z-index: 190;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.audit-backdrop.open { display: flex; }
-.audit-modal {
-  width: 100%;
-  max-width: 820px;
-  max-height: 86vh;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 92vw;
   display: flex;
   flex-direction: column;
-  background: #0d0d0d;
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.9);
+  background: #090909;
+  border-left: 1px solid var(--border-strong);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.75);
+  z-index: 190;
+  transform: translateX(100%);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.audit-drawer.open {
+  transform: translateX(0);
 }
 .audit-modal-head {
-  padding: 14px 18px;
+  padding: 15px 18px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  background: #0d0d0d;
 }
 .audit-modal-body {
-  padding: 16px 18px;
+  padding: 14px 16px;
   overflow-y: auto;
   flex: 1;
 }

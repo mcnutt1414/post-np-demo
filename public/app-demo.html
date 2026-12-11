@@ -55,28 +55,38 @@
       border-color: #ffffff;
       background: #1f1f1f;
     }
-    .mosaic-banner {
-      width: 100%;
-      height: 88px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      overflow: hidden;
-      background: #000;
+    .app-ambient-mosaic {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.30;
+      transition: opacity 250ms ease;
     }
-    .mosaic-banner canvas { width: 100%; height: 100%; display: block; }
+    .app-ambient-mosaic.signed-in {
+      opacity: 0.11;
+    }
+    #appMount {
+      position: relative;
+      z-index: 2;
+    }
     .login-card {
       max-width: 520px;
-      margin: 28px auto;
+      margin: 48px auto;
       text-align: center;
-      padding: 34px 28px;
+      padding: 36px 30px;
+      background: rgba(12, 12, 12, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div id="app-shell"></div>
-    <div class="mosaic-banner"><canvas data-mosaic="wave" data-block="7" data-gap="1"></canvas></div>
+    <canvas id="appAmbientMosaic" class="app-ambient-mosaic" data-mosaic="wave" data-block="9" data-gap="2"></canvas>
     <div id="appMount"></div>
   </div>
 
@@ -135,6 +145,8 @@
       const user = state.users.find(u => u.id === SD.activeUserId) || state.users[0];
       const ses = user.activeSession;
       const mount = document.getElementById("appMount");
+      const ambient = document.getElementById("appAmbientMosaic");
+      if (ambient) ambient.classList.toggle("signed-in", Boolean(ses));
 
       if (!ses) {
         mount.innerHTML = `
