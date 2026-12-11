@@ -310,7 +310,9 @@ window.SD = {
     this.mountShell(activeRoute);
     await this.refresh();
     // Auto-open the minimalist slideshow once on first visit to the landing page
+    const skipWt = new URLSearchParams(window.location.search).has("noWalkthrough");
     if (
+      !skipWt &&
       (activeRoute === "/" || activeRoute === "/bank-demo") &&
       !sessionStorage.getItem("sd_walkthrough_seen") &&
       window.openWalkthroughPopup
