@@ -33,7 +33,7 @@ const PAGE_ROUTES = {
   "/custodians": "custodians.html",
   "/global-network": "global-network.html",
   "/ledger": "ledger.html",
-  "/brief": "brief.html",
+  "/brief": "whitepaper.html",
   "/whitepaper": "whitepaper.html",
 };
 
@@ -41,6 +41,7 @@ const STATIC_ASSETS = {
   "/styles.css": { file: "styles.css", type: "text/css; charset=utf-8" },
   "/shared.js": { file: "shared.js", type: "application/javascript; charset=utf-8" },
   "/walkthrough-modal.js": { file: "walkthrough-modal.js", type: "application/javascript; charset=utf-8" },
+  "/mosaic-shader.js": { file: "mosaic-shader.js", type: "application/javascript; charset=utf-8" },
 };
 
 function sendJson(res, status, data) {

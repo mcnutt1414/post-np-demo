@@ -24,7 +24,7 @@
       align-items: center;
     }
     .wp-toolbar button {
-      background: rgba(15, 23, 42, 0.7);
+      background: #141414;
       border: 1px solid var(--border);
       color: var(--text);
       padding: 5px 11px;
@@ -33,27 +33,27 @@
       cursor: pointer;
     }
     .wp-toolbar button:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
+      border-color: #666666;
+      color: #ffffff;
     }
 
     .wp-paper {
       max-width: 840px;
       margin: 0 auto 48px;
       background: #fbfbfa;
-      color: #1c1917;
+      color: #171717;
       border-radius: 4px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
       padding: 60px 68px 72px;
-      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, Cambria, "Times New Roman", serif;
-      font-size: 16px;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
     .wp-paper.dark-mode {
-      background: #111622;
-      color: #e2e8f0;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(148, 163, 184, 0.16);
+      background: #0d0d0d;
+      color: #e5e5e5;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px #262626;
     }
 
     /* Title block */
@@ -653,7 +653,7 @@
 
       <h2 id="sec-6">
         <span>6. Empirical Findings &amp; Experimental Benchmarks</span>
-        <a class="inline-ref" href="/ledger">[View Live Audit Ledger ↗]</a>
+        <a class="inline-ref" href="javascript:void(0)" onclick="SD.openAuditModal('ALL')">[Open Live Audit Log ↗]</a>
       </h2>
       <p>
         To validate both cryptographic performance and system-level behavior, we benchmarked the zero-dependency reference engine (<code>packages/core</code> + <code>packages/agent</code>, Node.js v25.9.0, pure JavaScript <code>BigInt</code> without native C/Rust acceleration) across 10,000 MAC operations, 1,000 threshold-sharing cycles, end-to-end 5-vault registry commands, and the 1,000-node global simulator.
@@ -719,7 +719,41 @@
         <strong>Finding 4 — Session Batching Decouples Daily Commerce from Master Pad Wear:</strong> Burning 1 Master ID-OTP at login and refreshing ephemeral batches in-band allows continuous everyday payments and messages while keeping the offline Master Card untouched (10 actions + 1 full refresh consumed exactly 1 Master OTP out of 100).
       </div>
 
-      <h2 id="sec-7">7. Architectural Comparison: Banking vs. Blockchains vs. Post-NP</h2>
+      <h2 id="sec-7">7. Architectural Stack &amp; Comparison (Banking vs. Blockchains vs. Post-NP)</h2>
+      <p>
+        Table 3 summarizes the full first-principles protocol stack (merged from our Cryptographer Brief), followed by Table 4 comparing Post-NP against traditional banking rails and public blockchains.
+      </p>
+      <table class="wp-table">
+        <thead>
+          <tr>
+            <th>Protocol Layer</th>
+            <th>Primitive Implemented</th>
+            <th>Security Basis &amp; Performance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Key Generation &amp; Storage</strong></td>
+            <td>5 independent 100-OTP pools per user (Secure Enclave daily caps; $5 NFC card for deeds)</td>
+            <td>Physical QRNG entropy; hacking 1 vault leaks 0 bits of the other 4 vaults' OTPs.</td>
+          </tr>
+          <tr>
+            <td><strong>Auth &amp; HFT Speed</strong></td>
+            <td>OTP-XOR + Wegman–Carter MAC over <code>GF(2¹²⁷ − 1)</code></td>
+            <td><code>2.23 µs</code> in pure JS (~200ns in C/Rust); <code>2⁻¹²⁷</code> blind-guess bound; single-use burn.</td>
+          </tr>
+          <tr>
+            <td><strong>Inter-Node Pipes</strong></td>
+            <td>Pre-shared <code>$200</code> 10 TB Sealed OTP Drives over standard TCP/IP (zero QKD fiber)</td>
+            <td>~39B votes per drive (~5–10 years); unconditionally secure over open internet.</td>
+          </tr>
+          <tr>
+            <td><strong>Custody &amp; Finality</strong></td>
+            <td>3-of-5 Shamir + Proactive Refresh · 4-of-5 IT-BFT · <code>0ms</code> atomic finality (opt-in 24h lock)</td>
+            <td>Zero-custody watchtower optional; survives minority vault compromise and slow adversaries.</td>
+          </tr>
+        </tbody>
+      </table>
       <table class="wp-table">
         <thead>
           <tr>

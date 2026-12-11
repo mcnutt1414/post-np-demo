@@ -6,19 +6,19 @@
   <title>Meridian Private Bank — Post-NP Informatic Security</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    /* Scoped Light-Mode Private Bank Frame inside the right content area */
+    /* Sleek Obsidian Private Bank Frame aligned with flat black Helvetica theme (zero gradients) */
     .bank-frame {
-      background: #f4f6f9;
-      color: #111827;
-      border-radius: 16px;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-strong);
     }
     .bank-header {
-      background: #0f2544;
-      color: #fff;
+      background: #111111;
+      color: #ffffff;
       padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -27,66 +27,71 @@
     }
     .bank-logo { display: flex; align-items: center; gap: 10px; }
     .bank-crest {
-      width: 32px; height: 32px; border-radius: 8px;
-      background: linear-gradient(135deg, #d8b25c, #9a7424);
-      color: #0f2544; font-weight: 900; font-size: 15px;
+      width: 30px; height: 30px; border-radius: 6px;
+      background: #c9a962;
+      color: #000000; font-weight: 800; font-size: 14px;
       display: flex; align-items: center; justify-content: center;
     }
-    .bank-body { padding: 22px; }
+    .bank-body { padding: 20px 22px; }
     .bank-hero {
-      background: linear-gradient(135deg, #0f2544 0%, #193763 100%);
-      color: #fff; border-radius: 14px; padding: 22px 26px;
+      background: #121212;
+      color: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
       margin-bottom: 18px;
     }
+    .bank-mosaic-strip {
+      width: 180px; height: 76px; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border); background: #000; flex-shrink: 0;
+    }
+    .bank-mosaic-strip canvas { width: 100%; height: 100%; display: block; }
     .bank-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.95fr);
-      gap: 18px;
+      gap: 16px;
     }
     @media (max-width: 900px) { .bank-grid { grid-template-columns: 1fr; } }
     .bank-panel {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
-      padding: 18px; margin-bottom: 16px; color: #111827;
+      background: #111111; border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; margin-bottom: 16px; color: #f5f5f5;
     }
     .bank-panel-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    .bank-panel-head h3 { margin: 0; font-size: 15px; color: #0f2544; }
+    .bank-panel-head h3 { margin: 0; font-size: 14.5px; color: #ffffff; font-weight: 700; }
     .bank-asset {
-      border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px;
-      margin-bottom: 10px; background: #fafbfd;
+      border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+      margin-bottom: 10px; background: #161616;
     }
     .bank-pill {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      padding: 2px 9px; border-radius: 999px;
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 2px 9px; border-radius: 999px; font-family: var(--mono);
     }
-    .bank-pill.green { background: #dcfce7; color: #15803d; }
-    .bank-pill.amber { background: #fef3c7; color: #b45309; }
+    .bank-pill.green { background: rgba(34, 197, 94, 0.14); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .bank-pill.amber { background: rgba(234, 179, 8, 0.14); color: var(--warning); border: 1px solid rgba(234, 179, 8, 0.35); }
     .bank-frame input, .bank-frame select {
-      background: #fff; color: #111827; border: 1px solid #cbd5e1;
+      background: #0d0d0d; color: #f5f5f5; border: 1px solid var(--border);
       padding: 7px 10px; border-radius: 7px; font-size: 12.5px;
     }
-    .bank-btn-navy { background: #0f2544; color: #fff; border: none; }
-    .bank-btn-navy:hover { background: #193763; }
-    .bank-btn-gold { background: #c59b43; color: #0f2544; border: none; }
-    .bank-btn-outline { background: #fff; color: #0f2544; border: 1px solid #cbd5e1; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px; }
-    .bank-btn-outline:hover { border-color: #0f2544; }
-    .bank-btn-green { background: #15803d; color: #fff; border: none; }
-    .bank-btn-red { background: #b91c1c; color: #fff; border: none; }
+    .bank-btn-navy { background: #ffffff; color: #000000; border: 1px solid #ffffff; }
+    .bank-btn-navy:hover { background: #e5e5e5; }
+    .bank-btn-gold { background: #c9a962; color: #000000; border: 1px solid #c9a962; }
+    .bank-btn-outline { background: transparent; color: #e5e5e5; border: 1px solid var(--border-strong); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 7px; cursor: pointer; }
+    .bank-btn-outline:hover { border-color: #ffffff; color: #ffffff; }
+    .bank-btn-green { background: #16a34a; color: #ffffff; border: 1px solid #16a34a; }
+    .bank-btn-red { background: #dc2626; color: #ffffff; border: 1px solid #dc2626; }
     .nfc-card {
-      background: linear-gradient(135deg, #132c52 0%, #09182e 100%);
-      color: #fff; border-radius: 12px; padding: 18px;
-      border: 1px solid rgba(197, 155, 67, 0.45); margin-bottom: 12px;
+      background: #161616;
+      color: #ffffff; border-radius: 10px; padding: 18px;
+      border: 1px solid rgba(201, 169, 98, 0.45); margin-bottom: 12px;
     }
     .nfc-chip {
-      width: 34px; height: 24px; border-radius: 5px;
-      background: linear-gradient(135deg, #e5c470, #a78230);
+      width: 32px; height: 22px; border-radius: 4px;
+      background: #c9a962;
     }
     .bank-stmt {
       display: flex; justify-content: space-between; gap: 8px;
-      padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 12.5px;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12.5px;
     }
     .bank-stmt:last-child { border-bottom: none; }
   </style>
@@ -114,8 +119,11 @@
             <div id="heroTotal" style="font-size:30px; font-weight:800; margin:3px 0;">$0</div>
             <div id="heroSub" style="font-size:12.5px; color:#cbd5e1;">Loading verified holdings…</div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="/ledger" class="bank-btn-outline">Official Audit Ledger</a>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <div class="bank-mosaic-strip" title="Post-NP Vault Mosaic Shader">
+              <canvas data-mosaic="vault" data-block="6" data-gap="1"></canvas>
+            </div>
+            <button type="button" class="bank-btn-outline" onclick="SD.openAuditModal('TRANSFERS')">Deed Audit Log</button>
           </div>
         </div>
 
@@ -131,7 +139,7 @@
               <div id="myAssetsList"></div>
 
               <details id="newPurchaseBox" style="margin-top:12px;">
-                <summary style="cursor:pointer; font-size:12.5px; font-weight:600; color:#0f2544;">+ Register a New Major Purchase (Boat, Watch, Real Estate, Equity)</summary>
+                <summary style="cursor:pointer; font-size:12.5px; font-weight:600; color:#c9a962;">+ Register a New Major Purchase (Boat, Watch, Real Estate, Equity)</summary>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
                   <input id="newPurchaseTitle" placeholder="e.g. 2026 Porsche 911 Title" style="flex:1; min-width:170px;" />
                   <select id="newPurchaseType">
@@ -149,7 +157,7 @@
             <div class="bank-panel">
               <div class="bank-panel-head">
                 <h3>Other Market Deeds (Owned by Other Clients)</h3>
-                <span class="bank-pill" style="background:#f1f5f9; color:#64748b;">Read-Only</span>
+                <span class="bank-pill" style="background:#1c1c1c; color:var(--muted); border:1px solid var(--border);">Read-Only</span>
               </div>
               <div id="otherAssetsList"></div>
             </div>
@@ -199,6 +207,8 @@
   </div>
 
   <script src="/shared.js"></script>
+  <script src="/walkthrough-modal.js"></script>
+  <script src="/mosaic-shader.js"></script>
   <script>
     const CASH_BALANCES = { granny: 227500, elena: 1150000, marcus: 1450000 };
 
@@ -265,10 +275,10 @@
 
       const pendingDiv = document.getElementById("pendingLockBanner");
       pendingDiv.innerHTML = state.pendingTransfers.length ? state.pendingTransfers.map(tx => `
-        <div class="bank-panel" style="border-left:5px solid #b45309; background:#fffbeb; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div class="bank-panel" style="border-left:4px solid var(--warning); background:#18150c; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
           <div>
-            <strong style="color:#b45309;">Pending 24-Hour Fraud Review Lock (${tx.transferId})</strong>
-            <div style="font-size:13px; margin-top:2px;">Selling <strong>${tx.propertyTitle}</strong> (${tx.sellerName} → ${tx.buyerName}, $${tx.salePriceUsd.toLocaleString()})</div>
+            <strong style="color:var(--warning);">Pending 24-Hour Fraud Review Lock (${tx.transferId})</strong>
+            <div style="font-size:13px; margin-top:2px; color:#f5f5f5;">Selling <strong>${tx.propertyTitle}</strong> (${tx.sellerName} → ${tx.buyerName}, $${tx.salePriceUsd.toLocaleString()})</div>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="bank-btn-green" onclick="approveLock('${tx.transferId}')">Approve &amp; Release</button>
@@ -284,21 +294,21 @@
           <div class="bank-asset">
             <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
               <div>
-                <div style="font-weight:700; font-size:15px; color:#0f2544;">${p.title}</div>
-                <div style="font-size:12px; color:#64748b;">${p.assetType} · ${p.location} · <span style="font-family:var(--mono);">${p.id}</span></div>
-                <div style="font-size:12px; color:#64748b;">3-of-5 Shamir (Epoch v${p.shareEpoch}) · Transfers: ${p.transferCount}</div>
+                <div style="font-weight:700; font-size:15px; color:#ffffff;">${p.title}</div>
+                <div style="font-size:12px; color:var(--muted);">${p.assetType} · ${p.location} · <span style="font-family:var(--mono);">${p.id}</span></div>
+                <div style="font-size:12px; color:var(--muted);">3-of-5 Shamir (Epoch v${p.shareEpoch}) · Transfers: ${p.transferCount}</div>
               </div>
               <div style="text-align:right;">
-                <div style="font-size:17px; font-weight:800; color:#0f2544;">$${p.valuationUsd.toLocaleString()}</div>
+                <div style="font-size:17px; font-weight:700; color:#ffffff;">$${p.valuationUsd.toLocaleString()}</div>
                 <span class="bank-pill ${p.status === "ACTIVE" ? "green" : "amber"}">${p.status === "ACTIVE" ? "Title Clear" : "In 24h Lock"}</span>
               </div>
             </div>
             ${p.status === "ACTIVE" ? `
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0; align-items:center;">
-                <span style="font-size:12px; color:#64748b;">Transfer to:</span>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); align-items:center;">
+                <span style="font-size:12px; color:var(--muted);">Transfer to:</span>
                 <select id="buyer-${p.id}">${buyers.map(b => `<option value="${b.id}">${b.name}</option>`).join("")}</select>
                 <input id="price-${p.id}" type="number" value="${p.valuationUsd}" style="width:110px;" />
-                <label style="font-size:12px; color:#64748b; display:flex; align-items:center; gap:4px; cursor:pointer;">
+                <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; cursor:pointer;">
                   <input id="lock-${p.id}" type="checkbox" /> 24h Lock
                 </label>
                 <button class="bank-btn-navy" onclick="sellDeed('${p.id}')">Transfer Title</button>
@@ -306,17 +316,17 @@
             ` : ""}
           </div>
         `;
-      }).join("") : `<p style="color:#64748b; font-size:13px;">No deeds currently held. Switch clients in the top bar or record a major purchase below.</p>`;
+      }).join("") : `<p style="color:var(--muted); font-size:13px;">No deeds currently held. Switch clients in the top bar or record a major purchase below.</p>`;
 
       document.getElementById("otherAssetsList").innerHTML = otherAssets.length ? otherAssets.map(p => `
-        <div class="bank-asset" style="background:#fff; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="bank-asset" style="background:#141414; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <div>
-            <div style="font-weight:700; color:#0f2544;">${p.title}</div>
-            <div style="font-size:12px; color:#64748b;">Owned by <strong>${p.ownerName}</strong> · $${p.valuationUsd.toLocaleString()}</div>
+            <div style="font-weight:700; color:#ffffff;">${p.title}</div>
+            <div style="font-size:12px; color:var(--muted);">Owned by <strong>${p.ownerName}</strong> · $${p.valuationUsd.toLocaleString()}</div>
           </div>
           <button class="bank-btn-outline" style="font-size:12px;" onclick="testUnauthorized('${p.id}')">Test Unauthorized Claim</button>
         </div>
-      `).join("") : `<p style="color:#64748b; font-size:12.5px;">All registered deeds are in your portfolio.</p>`;
+      `).join("") : `<p style="color:var(--muted); font-size:12.5px;">All registered deeds are in your portfolio.</p>`;
 
       document.getElementById("cardHolderName").textContent = user.name;
       document.getElementById("cardTicketsLeft").textContent = `${user.remainingOtps} / ${user.totalOtps}`;
@@ -345,10 +355,10 @@
         return `
           <div class="bank-stmt">
             <div>
-              <div style="font-weight:600; color:#0f2544;">${info.title}</div>
-              <div style="font-size:11.5px; color:#64748b;">${info.desc}</div>
+              <div style="font-weight:600; color:#f5f5f5;">${info.title}</div>
+              <div style="font-size:11.5px; color:var(--muted);">${info.desc}</div>
             </div>
-            <span style="font-family:var(--mono); font-size:10.5px; color:#64748b; white-space:nowrap;">${new Date(e.timestamp).toLocaleTimeString()}</span>
+            <span style="font-family:var(--mono); font-size:10.5px; color:var(--muted); white-space:nowrap;">${new Date(e.timestamp).toLocaleTimeString()}</span>
           </div>
         `;
       }).join("");
