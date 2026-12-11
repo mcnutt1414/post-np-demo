@@ -168,6 +168,10 @@ window.SD = {
         </div>
 
         <div class="sidebar-footer">
+          <div class="cluster-mini" style="margin-bottom:2px;">
+            <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:5px;">Signed In As</div>
+            <select id="activeUserSelect" style="width:100%; background:#0a0a0a; border-color:var(--border-strong); font-size:12.5px; padding:6px 8px;"></select>
+          </div>
           <div class="cluster-mini" id="sidebarClusterStatus">
             <div><strong style="color:#fff;">Cluster:</strong> 5/5 Honest Vaults</div>
             <div><strong style="color:#fff;">Crypto:</strong> GF(2¹²⁷−1) IT-MPC</div>
@@ -187,8 +191,6 @@ window.SD = {
             </div>
           </div>
           <div class="toolbar">
-            <span class="muted">Acting as</span>
-            <select id="activeUserSelect"></select>
             <button id="openAuditLogBtn" class="btn-ghost" style="padding:6px 10px; font-size:12px;">Audit Log <span id="topLedgerPill" class="nav-pill" style="margin-left:5px;">0</span></button>
             <a href="/agent" id="agentStatusLink" class="badge" style="text-decoration:none; padding:6px 10px;">Agent: OFF</a>
           </div>

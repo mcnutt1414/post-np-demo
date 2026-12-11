@@ -6,28 +6,32 @@
   <title>Security Agent — Post-NP Informatic Security</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
+    .agent-ambient-mosaic {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+    .agent-layer {
+      position: relative;
+      z-index: 2;
+    }
     .agent-power-card {
-      background: #111111;
+      background: rgba(15, 15, 15, 0.88);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 24px 26px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
-    .agent-mosaic-box {
-      width: 112px;
-      height: 112px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #000;
-      flex-shrink: 0;
-    }
-    .agent-mosaic-box canvas { width: 100%; height: 100%; display: block; }
     .agent-power-card.is-on {
       border-color: rgba(34, 197, 94, 0.55);
     }
@@ -58,11 +62,12 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     @media (max-width: 820px) { .how-grid { grid-template-columns: 1fr; } }
     .how-tile {
-      background: #111111;
+      background: rgba(15, 15, 15, 0.88);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px 18px;
@@ -85,73 +90,108 @@
       color: var(--muted);
       line-height: 1.45;
     }
-    .agent-actions-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 18px;
-      background: #111111;
+    .timeline-card {
+      background: rgba(15, 15, 15, 0.9);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .timeline-bar {
+      height: 5px;
+      background: #222222;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 14px;
+    }
+    .timeline-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      transition: width 350ms ease, background 250ms ease;
+    }
+    .tl-event {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: #141414;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .tl-event.ok { border-left: 3px solid var(--success); }
+    .tl-event.warn { border-left: 3px solid var(--warning); }
+    .tl-event.danger { border-left: 3px solid var(--danger); }
+    .tl-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 2px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div id="app-shell"></div>
+    <canvas class="agent-ambient-mosaic" data-mosaic="shield" data-block="9" data-gap="2"></canvas>
 
-    <!-- 1. Giant Dead-Simple Master Switch -->
-    <div id="agentPowerCard" class="agent-power-card">
-      <div style="display:flex; align-items:center; gap:18px; flex:1; min-width:260px;">
-        <div class="agent-mosaic-box" title="Watchtower Radar Mosaic Shader">
-          <canvas data-mosaic="shield" data-block="6" data-gap="1"></canvas>
-        </div>
-        <div style="max-width: 560px;">
+    <div class="agent-layer">
+      <!-- 1. Giant Dead-Simple Master Switch -->
+      <div id="agentPowerCard" class="agent-power-card">
+        <div style="max-width: 600px;">
           <div class="agent-status-row">
             <span id="powerDot" class="status-dot"></span>
             <span id="powerStateLabel" class="mono" style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted);">AGENT OFF</span>
           </div>
           <h2 id="powerHeadline" style="margin:0 0 6px; font-size:22px; font-weight:700; color:#fff;">Security Agent is Turned Off</h2>
           <p id="powerSubtext" style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.55;">
-            Turn it on to watch your deeds 24/7, translate alerts into plain English, and freeze suspicious transfers in one click—without ever giving the agent your OTP keys.
+            Turn it on to watch your vaults and deeds 24/7, automatically detect hacked servers or OTP anomalies, and freeze suspicious transfers in one click—without ever holding your keys.
           </p>
         </div>
+        <div>
+          <button id="masterToggleBtn" class="power-btn-large btn-success" onclick="toggleAgentConnection()">Turn ON Security Agent</button>
+        </div>
       </div>
-      <div>
-        <button id="masterToggleBtn" class="power-btn-large btn-success" onclick="toggleAgentConnection()">Turn ON Security Agent</button>
-      </div>
-    </div>
 
-    <!-- 2. Three Plain-English Protection Tiles -->
-    <div class="how-grid">
-      <div class="how-tile">
-        <div class="tile-kicker">Keys Held by Agent</div>
-        <div class="tile-big">0 Keys</div>
-        <div class="tile-desc">Zero-custody watchtower. Even if the AI is hacked, it mathematically cannot spend or transfer your assets.</div>
+      <!-- 2. Three Plain-English Protection Tiles -->
+      <div class="how-grid">
+        <div class="how-tile">
+          <div class="tile-kicker">Keys Held by Agent</div>
+          <div class="tile-big">0 Keys</div>
+          <div class="tile-desc">Zero-custody watchtower. Even if the AI is hacked, it mathematically cannot spend or transfer your assets.</div>
+        </div>
+        <div class="how-tile">
+          <div class="tile-kicker">Global Vault Health</div>
+          <div id="tileVaultHealth" class="tile-big" style="color:var(--success);">5 / 5 Honest</div>
+          <div class="tile-desc">Monitors all 5 vaults for server disruptions or OTP replay attempts and triggers Shamir share refreshes.</div>
+        </div>
+        <div class="how-tile">
+          <div class="tile-kicker">Pending Transfers</div>
+          <div id="tilePendingCount" class="tile-big">0 Pending</div>
+          <div class="tile-desc">Catches 24-hour time-locked deed sales early so you can approve or freeze them in one click.</div>
+        </div>
       </div>
-      <div class="how-tile">
-        <div class="tile-kicker">Global Vault Health</div>
-        <div id="tileVaultHealth" class="tile-big" style="color:var(--success);">5 / 5 Honest</div>
-        <div class="tile-desc">Watches all 5 independent vaults and can rotate Shamir shares if a vault is ever compromised.</div>
-      </div>
-      <div class="how-tile">
-        <div class="tile-kicker">Pending Transfers</div>
-        <div id="tilePendingCount" class="tile-big">0 Pending</div>
-        <div class="tile-desc">Catches 24-hour time-locked deed sales early so you can approve or freeze them in one click.</div>
-      </div>
-    </div>
 
-    <!-- 3. Quick Test Bar + Live Alerts -->
-    <div id="agentLiveArea"></div>
+      <!-- 3. Sped-Up Automated Detection Timeline + Live Alerts -->
+      <div id="agentLiveArea"></div>
+    </div>
   </div>
 
   <script src="/shared.js"></script>
   <script src="/walkthrough-modal.js"></script>
   <script src="/mosaic-shader.js"></script>
   <script>
+    let timelineRunning = false;
+    let timelineProgress = 0;
+    let timelineStatus = "Idle — click Run 24h Fast-Forward to watch automated detection.";
+    let timelineEvents = [];
+
+    function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
     async function toggleAgentConnection() {
       const next = !SD.state.agent.enabled;
       await SD.api("/api/agent/toggle", { enabled: next });
@@ -162,25 +202,73 @@
       );
     }
 
-    async function simulateThreat() {
-      const state = SD.state;
-      const myDeed = state.properties.find((p) => p.ownerId === SD.activeUserId && !p.pendingTransfer);
-      const other = state.users.find((u) => u.id !== SD.activeUserId);
-      if (!myDeed || !other) {
-        return SD.showToast("No unlocked deed available for this user—try switching users or resetting the demo.");
-      }
-      const res = await SD.api("/api/transfer/initiate", {
-        propertyId: myDeed.id,
-        sellerId: SD.activeUserId,
-        buyerId: other.id,
-        salePriceUsd: myDeed.valuationUsd || 450000,
-        forceTimeLock: true,
+    async function runFastForwardTimeline() {
+      if (timelineRunning) return;
+      timelineRunning = true;
+      timelineEvents = [];
+      timelineProgress = 10;
+      timelineStatus = "Fast-forwarding 24h at 60x speed…";
+      renderTimeline();
+
+      // Step 1: Healthy heartbeat
+      timelineEvents.unshift({
+        time: "T+00:05",
+        level: "ok",
+        title: "Baseline Heartbeat Verified",
+        detail: "All 5 vaults responding normally. OTP pools synced; 0 anomalous requests.",
       });
-      if (res.ok) {
-        SD.showToast(`Simulated a suspicious transfer of "${myDeed.name}" — check the alert below to Freeze it!`);
-      } else {
-        SD.showToast(res.error || "Could not simulate transfer.");
+      timelineProgress = 25;
+      renderTimeline();
+      await sleep(1100);
+
+      // Step 2: Simulate a real server disruption / compromised vault (Tokyo)
+      timelineEvents.unshift({
+        time: "T+04:12",
+        level: "danger",
+        title: "Disruption Detected — Vault #2 (Tokyo) Compromised",
+        detail: "Abnormal OTP verification failure & server interruption detected on Tokyo vault. Quorum still safe (4/5 honest).",
+      });
+      timelineProgress = 55;
+      await SD.api("/api/simulate/compromise-node", { nodeId: "node-tokyo", compromised: true });
+      renderTimeline();
+      await sleep(1300);
+
+      // Step 3: Automated defense — Proactive Shamir Share Refresh
+      timelineEvents.unshift({
+        time: "T+04:13",
+        level: "ok",
+        title: "Auto-Defense Triggered — Shamir Shares Rotated",
+        detail: "Agent triggered zero-sum Proactive Refresh across honest vaults so any share leaked from Tokyo is mathematically useless.",
+      });
+      timelineProgress = 78;
+      await SD.api("/api/agent/auto-defend", {});
+      renderTimeline();
+      await sleep(1300);
+
+      // Step 4: Suspicious deed transfer caught in 24h time-lock
+      const myDeed = SD.state.properties.find((p) => p.ownerId === SD.activeUserId && !p.pendingTransfer);
+      const other = SD.state.users.find((u) => u.id !== SD.activeUserId);
+      if (myDeed && other) {
+        await SD.api("/api/transfer/initiate", {
+          propertyId: myDeed.id,
+          sellerId: SD.activeUserId,
+          buyerId: other.id,
+          salePriceUsd: myDeed.valuationUsd || 450000,
+          forceTimeLock: true,
+        });
+        timelineEvents.unshift({
+          time: "T+11:48",
+          level: "warn",
+          title: `Suspicious Transfer Intercepted — "${myDeed.title}"`,
+          detail: "24h safety lock active. Agent flagged the transfer below so you can FREEZE it in 1 click.",
+        });
       }
+
+      timelineProgress = 100;
+      timelineStatus = "24h simulation complete — review active alerts below to freeze or restore.";
+      timelineRunning = false;
+      renderTimeline();
+      SD.showToast("24h fast-forward complete! Check the intercepted alerts below.");
     }
 
     async function autoDefend() {
@@ -202,6 +290,27 @@
         reason: "Security Agent triggered 1-click Emergency Freeze",
       });
       SD.showToast(res.ok ? "Transfer FROZEN & CANCELLED. Your deed stayed safe." : res.error);
+    }
+
+    function renderTimeline() {
+      const fill = document.getElementById("tlBarFill");
+      const statusEl = document.getElementById("tlStatusText");
+      const listEl = document.getElementById("tlEventsList");
+      if (!fill || !statusEl || !listEl) return;
+      fill.style.width = `${timelineProgress}%`;
+      fill.style.background = timelineProgress === 100 ? "var(--warning)" : "#ffffff";
+      statusEl.textContent = timelineStatus;
+      listEl.innerHTML = timelineEvents.length
+        ? timelineEvents.map((ev) => `
+            <div class="tl-event ${ev.level}">
+              <span class="tl-time">${ev.time}</span>
+              <div>
+                <div style="font-weight:700; color:#fff;">${ev.title}</div>
+                <div class="muted" style="margin-top:2px;">${ev.detail}</div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="muted" style="font-size:12.5px;">No simulated events yet. Click <strong>Run 24h Fast-Forward</strong> to watch the agent detect a server hack, rotate vault shares, and intercept a suspicious transfer automatically.</div>`;
     }
 
     window.renderPage = function(state) {
@@ -235,21 +344,24 @@
         btn.className = "power-btn-large btn-ghost";
 
         document.getElementById("agentLiveArea").innerHTML = `
-          <div class="agent-actions-bar">
-            <div>
-              <strong style="font-size:13.5px; color:#fff;">Try it live:</strong>
-              <span class="muted" style="margin-left:6px;">Trigger a mock suspicious deed transfer to see the agent catch and freeze it.</span>
+          <div class="timeline-card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="font-weight:700; font-size:15px; color:#fff;">Automated Detection Timeline (60x Fast-Forward)</div>
+                <div id="tlStatusText" class="muted" style="margin-top:2px;">${timelineStatus}</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-primary" onclick="runFastForwardTimeline()" ${timelineRunning ? "disabled" : ""}>${timelineRunning ? "Running Simulation…" : "Run 24h Fast-Forward"}</button>
+                <button class="btn-ghost" onclick="autoDefend()">Refresh Vault Shares</button>
+              </div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-primary" onclick="simulateThreat()">Simulate Suspicious Transfer</button>
-              <button class="btn-ghost" onclick="autoDefend()">Refresh Vault Shares</button>
-              <button class="btn-ghost" onclick="SD.openAuditModal('SECURITY')">View Security Log</button>
-            </div>
+            <div class="timeline-bar"><div id="tlBarFill" class="timeline-bar-fill"></div></div>
+            <div id="tlEventsList"></div>
           </div>
 
-          <div class="card">
+          <div class="card" style="background:rgba(15,15,15,0.9); backdrop-filter:blur(8px);">
             <h2>
-              <span>What the Agent Sees Right Now</span>
+              <span>Active Alerts &amp; One-Click Actions</span>
               <span class="badge ${agent.threatLevel === "GREEN" ? "green" : agent.threatLevel === "AMBER" ? "amber" : "red"}">${agent.alerts.length} Active Alert${agent.alerts.length === 1 ? "" : "s"}</span>
             </h2>
             ${agent.alerts.length ? agent.alerts.map((a) => `
@@ -268,18 +380,19 @@
               </div>
             `).join("") : `
               <div class="alert-card" style="border-color: rgba(34, 197, 94, 0.35);">
-                <div style="color:#e5e5e5; font-size:13.5px;">All clear. All 5 vaults are honest and no transfers are waiting for review. Click <strong>Simulate Suspicious Transfer</strong> above to test an emergency freeze.</div>
+                <div style="color:#e5e5e5; font-size:13.5px;">All clear. All 5 vaults are honest and no transfers are waiting for review.</div>
               </div>
             `}
           </div>
         `;
+        renderTimeline();
       } else {
         powerCard.classList.remove("is-on");
         dot.className = "status-dot";
         stateLabel.textContent = "AGENT OFF · STANDALONE MODE";
         stateLabel.style.color = "var(--muted)";
         headline.textContent = "Security Agent is Turned Off";
-        subtext.textContent = `Your deeds for ${agent.guardedUserName} are still protected by Post-NP one-time codes and 5 vaults. Turn the agent ON anytime for 24/7 monitoring and 1-click emergency freezes.`;
+        subtext.textContent = `Your deeds for ${agent.guardedUserName} are still protected by Post-NP one-time codes and 5 vaults. Turn the agent ON anytime for 24/7 monitoring, automated threat detection, and 1-click freezes.`;
         btn.textContent = "Turn ON Security Agent";
         btn.className = "power-btn-large btn-success";
 

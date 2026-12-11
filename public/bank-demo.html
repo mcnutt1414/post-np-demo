@@ -3,19 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meridian Private Bank — Post-NP Informatic Security</title>
+  <title>Private Bank &amp; Deeds — Post-NP Informatic Security</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    /* Sleek Obsidian Private Bank Frame aligned with flat black Helvetica theme (zero gradients) */
+    .bank-ambient-mosaic {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.16;
+    }
     .bank-frame {
-      background: #0a0a0a;
+      position: relative;
+      z-index: 2;
+      background: rgba(10, 10, 10, 0.86);
+      backdrop-filter: blur(8px);
       color: #f5f5f5;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border-strong);
     }
     .bank-header {
-      background: #111111;
+      background: rgba(17, 17, 17, 0.9);
       color: #ffffff;
       padding: 14px 22px;
       border-bottom: 1px solid var(--border);
@@ -28,7 +39,7 @@
     .bank-logo { display: flex; align-items: center; gap: 10px; }
     .bank-crest {
       width: 30px; height: 30px; border-radius: 6px;
-      background: #c9a962;
+      background: #ffffff;
       color: #000000; font-weight: 800; font-size: 14px;
       display: flex; align-items: center; justify-content: center;
     }
@@ -36,18 +47,13 @@
     .bank-hero {
       background: #121212;
       color: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
       margin-bottom: 18px;
     }
-    .bank-mosaic-strip {
-      width: 180px; height: 76px; border-radius: 8px; overflow: hidden;
-      border: 1px solid var(--border); background: #000; flex-shrink: 0;
-    }
-    .bank-mosaic-strip canvas { width: 100%; height: 100%; display: block; }
     .bank-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
       gap: 16px;
+      align-items: start;
     }
     @media (max-width: 900px) { .bank-grid { grid-template-columns: 1fr; } }
     .bank-panel {
@@ -69,36 +75,36 @@
     }
     .bank-pill.green { background: rgba(34, 197, 94, 0.14); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.35); }
     .bank-pill.amber { background: rgba(234, 179, 8, 0.14); color: var(--warning); border: 1px solid rgba(234, 179, 8, 0.35); }
+    .bank-pill.neutral { background: #1a1a1a; color: #d4d4d4; border: 1px solid var(--border-strong); }
     .bank-frame input, .bank-frame select {
       background: #0d0d0d; color: #f5f5f5; border: 1px solid var(--border);
       padding: 7px 10px; border-radius: 7px; font-size: 12.5px;
     }
-    .bank-btn-navy { background: #ffffff; color: #000000; border: 1px solid #ffffff; }
-    .bank-btn-navy:hover { background: #e5e5e5; }
-    .bank-btn-gold { background: #c9a962; color: #000000; border: 1px solid #c9a962; }
-    .bank-btn-outline { background: transparent; color: #e5e5e5; border: 1px solid var(--border-strong); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 7px; cursor: pointer; }
+    .bank-btn-primary { background: #ffffff; color: #000000; border: 1px solid #ffffff; }
+    .bank-btn-primary:hover { background: #e5e5e5; }
+    .bank-btn-outline {
+      background: transparent; color: #e5e5e5; border: 1px solid var(--border-strong);
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 7px; cursor: pointer;
+    }
     .bank-btn-outline:hover { border-color: #ffffff; color: #ffffff; }
     .bank-btn-green { background: #16a34a; color: #ffffff; border: 1px solid #16a34a; }
     .bank-btn-red { background: #dc2626; color: #ffffff; border: 1px solid #dc2626; }
     .nfc-card {
       background: #161616;
       color: #ffffff; border-radius: 10px; padding: 18px;
-      border: 1px solid rgba(201, 169, 98, 0.45); margin-bottom: 12px;
+      border: 1px solid var(--border-strong); margin-bottom: 12px;
     }
     .nfc-chip {
       width: 32px; height: 22px; border-radius: 4px;
-      background: #c9a962;
+      background: #d4d4d4;
     }
-    .bank-stmt {
-      display: flex; justify-content: space-between; gap: 8px;
-      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12.5px;
-    }
-    .bank-stmt:last-child { border-bottom: none; }
   </style>
 </head>
 <body>
   <div class="container">
     <div id="app-shell"></div>
+    <canvas class="bank-ambient-mosaic" data-mosaic="vault" data-block="9" data-gap="2"></canvas>
 
     <div class="bank-frame">
       <div class="bank-header">
@@ -106,40 +112,32 @@
           <div class="bank-crest">M</div>
           <div>
             <div style="font-weight:700; font-size:15px;">Meridian Private Bank</div>
-            <div style="font-size:10.5px; color:#cbd5e1; letter-spacing:0.06em; text-transform:uppercase;">Deeds, Escrow &amp; Major Purchases</div>
+            <div style="font-size:10.5px; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase;">Deeds, Escrow &amp; Major Purchases</div>
           </div>
         </div>
-        <span style="font-size:11.5px; color:#d8b25c; font-family:var(--mono);">SECURED BY POST-NP INFORMATIC PROTOCOL</span>
+        <span style="font-size:11px; color:var(--muted); font-family:var(--mono);">SECURED BY POST-NP PROTOCOL</span>
       </div>
 
       <div class="bank-body">
         <div class="bank-hero">
-          <div>
-            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#cbd5e1;">Total Verified Net Worth (Deeds + Escrow Cash)</div>
-            <div id="heroTotal" style="font-size:30px; font-weight:800; margin:3px 0;">$0</div>
-            <div id="heroSub" style="font-size:12.5px; color:#cbd5e1;">Loading verified holdings…</div>
-          </div>
-          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-            <div class="bank-mosaic-strip" title="Post-NP Vault Mosaic Shader">
-              <canvas data-mosaic="vault" data-block="6" data-gap="1"></canvas>
-            </div>
-            <button type="button" class="bank-btn-outline" onclick="SD.openAuditModal('TRANSFERS')">Deed Audit Log</button>
-          </div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted);">Total Verified Net Worth (Deeds + Escrow Cash)</div>
+          <div id="heroTotal" style="font-size:32px; font-weight:700; margin:4px 0; letter-spacing:-0.02em;">$0</div>
+          <div id="heroSub" style="font-size:12.5px; color:var(--muted);">Loading verified holdings…</div>
         </div>
 
         <div id="pendingLockBanner"></div>
 
         <div class="bank-grid">
           <div>
-            <div class="bank-panel">
+            <div class="bank-panel" style="margin-bottom:0;">
               <div class="bank-panel-head">
                 <h3>My Deeds, Titles &amp; Major Assets</h3>
                 <span id="ownedCountPill" class="bank-pill green">0 Verified</span>
               </div>
               <div id="myAssetsList"></div>
 
-              <details id="newPurchaseBox" style="margin-top:12px;">
-                <summary style="cursor:pointer; font-size:12.5px; font-weight:600; color:#c9a962;">+ Register a New Major Purchase (Boat, Watch, Real Estate, Equity)</summary>
+              <details id="newPurchaseBox" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+                <summary style="cursor:pointer; font-size:12.5px; font-weight:600; color:#ffffff;">+ Register a New Major Purchase</summary>
                 <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
                   <input id="newPurchaseTitle" placeholder="e.g. 2026 Porsche 911 Title" style="flex:1; min-width:170px;" />
                   <select id="newPurchaseType">
@@ -149,56 +147,40 @@
                     <option value="Fine Art / Luxury">Fine Art / Watch</option>
                   </select>
                   <input id="newPurchaseVal" type="number" value="185000" style="width:110px;" />
-                  <button class="bank-btn-navy" onclick="registerPurchase()">Register Title</button>
+                  <button class="bank-btn-primary" onclick="registerPurchase()">Register Title</button>
                 </div>
               </details>
-            </div>
-
-            <div class="bank-panel">
-              <div class="bank-panel-head">
-                <h3>Other Market Deeds (Owned by Other Clients)</h3>
-                <span class="bank-pill" style="background:#1c1c1c; color:var(--muted); border:1px solid var(--border);">Read-Only</span>
-              </div>
-              <div id="otherAssetsList"></div>
             </div>
           </div>
 
           <div>
-            <div class="bank-panel">
+            <div class="bank-panel" style="margin-bottom:0;">
               <div class="bank-panel-head">
-                <h3>Your Physical Deed Key Card</h3>
-                <span class="bank-pill green">Post-NP NFC</span>
+                <h3>Physical Deed Key Card</h3>
+                <span class="bank-pill neutral">NFC · 0ms Finality</span>
               </div>
               <div class="nfc-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                   <div class="nfc-chip"></div>
-                  <span style="font-size:10.5px; letter-spacing:0.08em; color:#d8b25c; font-weight:700;">SINGLE-USE TICKETS</span>
+                  <span style="font-size:10px; letter-spacing:0.08em; color:var(--muted); font-family:var(--mono);">SINGLE-USE OTP CARD</span>
                 </div>
                 <div id="cardHolderName" style="font-size:15.5px; font-weight:700;">Granny Margaret</div>
-                <div style="font-family:var(--mono); font-size:11px; color:#94a3b8; margin-top:3px;">ZERO REUSABLE CARD NUMBER</div>
-                <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:11.5px; color:#cbd5e1;">
+                <div style="font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:3px;">ZERO REUSABLE CARD NUMBER</div>
+                <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:11.5px; color:var(--muted);">
                   <div>
                     <div style="font-size:9.5px; text-transform:uppercase;">Tickets Ready</div>
-                    <div id="cardTicketsLeft" style="font-size:16px; font-weight:800; color:#fff; font-family:var(--mono);">100 / 100</div>
+                    <div id="cardTicketsLeft" style="font-size:16px; font-weight:700; color:#fff; font-family:var(--mono);">100 / 100</div>
                   </div>
                   <div style="text-align:right;">
-                    <div style="font-size:9.5px; text-transform:uppercase;">Vaults</div>
-                    <div id="cardVaultHealth" style="font-size:13px; font-weight:700; color:#4ade80;">5 / 5 Honest</div>
+                    <div style="font-size:9.5px; text-transform:uppercase;">Vault Quorum</div>
+                    <div id="cardVaultHealth" style="font-size:13px; font-weight:700; color:var(--success);">5 / 5 Honest</div>
                   </div>
                 </div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="bank-btn-outline" style="flex:1;" onclick="refillCard()">Refill 100 Tickets</button>
-                <a href="/agent" class="bank-btn-outline" style="flex:1;" id="bankAgentBtn">Watchtower: Detached</a>
+                <a href="/agent" class="bank-btn-outline" style="flex:1;" id="bankAgentBtn">Agent: OFF</a>
               </div>
-            </div>
-
-            <div class="bank-panel">
-              <div class="bank-panel-head">
-                <h3>Recent Escrow &amp; Title Statements</h3>
-                <span id="stmtCount" style="font-size:11.5px; color:#64748b;"></span>
-              </div>
-              <div id="statementsList"></div>
             </div>
           </div>
         </div>
@@ -227,22 +209,14 @@
       }
     }
 
-    async function testUnauthorized(propId) {
-      const other = SD.state.users.find(u => u.id !== SD.activeUserId);
-      const res = await SD.api("/api/transfer/initiate", {
-        propertyId: propId, sellerId: SD.activeUserId, buyerId: other.id, salePriceUsd: 1,
-      });
-      SD.showToast(res.ok ? "Unexpected!" : "Declined (0/5 Vaults): You no longer hold title to this asset.");
-    }
-
     async function approveLock(txId) {
       await SD.api("/api/transfer/finalize", { transferId: txId, approvedBy: "Meridian Private Bank Client" });
       SD.showToast("Title transfer finalized across all 5 vaults!");
     }
 
     async function cancelLock(txId) {
-      await SD.api("/api/transfer/freeze", { transferId: txId, reason: "Cancelled from Meridian Private Bank" });
-      SD.showToast("Pending transfer frozen & cancelled.");
+      await SD.api("/api/transfer/freeze", { transferId: txId, reason: "Cancelled by client in Meridian Private Bank" });
+      SD.showToast("Transfer frozen and cancelled. Your title stayed safe.");
     }
 
     async function registerPurchase() {
@@ -264,7 +238,6 @@
     window.renderPage = function(state) {
       const user = state.users.find(u => u.id === SD.activeUserId) || state.users[0];
       const myAssets = state.properties.filter(p => p.ownerId === user.id);
-      const otherAssets = state.properties.filter(p => p.ownerId !== user.id);
       const assetSum = myAssets.reduce((acc, p) => acc + p.valuationUsd, 0);
       const cash = CASH_BALANCES[user.id] || 250000;
       const honestVaults = state.custodians.filter(c => !c.compromised).length;
@@ -311,57 +284,18 @@
                 <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; cursor:pointer;">
                   <input id="lock-${p.id}" type="checkbox" /> 24h Lock
                 </label>
-                <button class="bank-btn-navy" onclick="sellDeed('${p.id}')">Transfer Title</button>
+                <button class="bank-btn-primary" onclick="sellDeed('${p.id}')">Transfer Title</button>
               </div>
             ` : ""}
           </div>
         `;
-      }).join("") : `<p style="color:var(--muted); font-size:13px;">No deeds currently held. Switch clients in the top bar or record a major purchase below.</p>`;
-
-      document.getElementById("otherAssetsList").innerHTML = otherAssets.length ? otherAssets.map(p => `
-        <div class="bank-asset" style="background:#141414; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div>
-            <div style="font-weight:700; color:#ffffff;">${p.title}</div>
-            <div style="font-size:12px; color:var(--muted);">Owned by <strong>${p.ownerName}</strong> · $${p.valuationUsd.toLocaleString()}</div>
-          </div>
-          <button class="bank-btn-outline" style="font-size:12px;" onclick="testUnauthorized('${p.id}')">Test Unauthorized Claim</button>
-        </div>
-      `).join("") : `<p style="color:var(--muted); font-size:12.5px;">All registered deeds are in your portfolio.</p>`;
+      }).join("") : `<p style="color:var(--muted); font-size:13px;">No deeds currently held. Switch accounts in the bottom-left sidebar or register a major purchase below.</p>`;
 
       document.getElementById("cardHolderName").textContent = user.name;
       document.getElementById("cardTicketsLeft").textContent = `${user.remainingOtps} / ${user.totalOtps}`;
       document.getElementById("cardVaultHealth").textContent = `${honestVaults} / 5 Honest`;
-      document.getElementById("cardVaultHealth").style.color = honestVaults >= 4 ? "#4ade80" : "#f87171";
-      document.getElementById("bankAgentBtn").textContent = state.agent.enabled ? "Watchtower: Active ✓" : "Watchtower: Detached";
-
-      const FRIENDLY_LABELS = {
-        USER_PAIRED: { title: "Hardware Vault Key Paired", desc: "Client NFC card paired across 5 independent custody vaults." },
-        PROPERTY_REGISTERED: { title: "Title Recorded in Escrow", desc: "Property deed verified and locked in multi-vault custody." },
-        OWNERSHIP_TRANSFERRED: { title: "Deed Sold & Ownership Transferred", desc: "Seller access revoked; title bound exclusively to buyer." },
-        TRANSFER_TIMELOCKED: { title: "24-Hour Fraud Review Started", desc: "High-value sale paused for client approval." },
-        TRANSFER_FROZEN: { title: "Pending Transfer Cancelled", desc: "Escrow transfer frozen; deed remained safely with owner." },
-        TRANSFER_REJECTED: { title: "Unauthorized Claim Declined", desc: "Custodian vaults blocked an unauthorized title transfer." },
-        ATTACK_BLOCKED: { title: "Security Attempt Blocked", desc: "Suspicious request rejected automatically by custody vaults." },
-        SESSION_LOGIN: { title: "App Session Signed In", desc: "Verified login issued a fresh batch of temporary session codes." },
-        SESSION_REFRESHED: { title: "Session Codes Refreshed", desc: "Temporary app session extended without requiring Master Card." },
-        OTP_POOL_REFILLED: { title: "Safety Tickets Refilled", desc: "100 fresh single-use tickets loaded onto client hardware card." },
-        SHAMIR_SHARES_REFRESHED: { title: "Vault Locks Rotated", desc: "Custody vault keys proactively rotated for ongoing protection." },
-      };
-
-      const recent = state.ledger.slice(0, 6);
-      document.getElementById("stmtCount").textContent = `${state.ledger.length} total`;
-      document.getElementById("statementsList").innerHTML = recent.map(e => {
-        const info = FRIENDLY_LABELS[e.type] || { title: e.type.replace(/_/g, " "), desc: e.summary };
-        return `
-          <div class="bank-stmt">
-            <div>
-              <div style="font-weight:600; color:#f5f5f5;">${info.title}</div>
-              <div style="font-size:11.5px; color:var(--muted);">${info.desc}</div>
-            </div>
-            <span style="font-family:var(--mono); font-size:10.5px; color:var(--muted); white-space:nowrap;">${new Date(e.timestamp).toLocaleTimeString()}</span>
-          </div>
-        `;
-      }).join("");
+      document.getElementById("cardVaultHealth").style.color = honestVaults >= 4 ? "var(--success)" : "var(--danger)";
+      document.getElementById("bankAgentBtn").textContent = state.agent.enabled ? "Agent: ON" : "Agent: OFF";
     };
 
     SD.init("/");
